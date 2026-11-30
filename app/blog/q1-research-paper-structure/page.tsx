@@ -79,7 +79,7 @@ const faqs: Faq[] = [
 
 /* TODO: set NEXT_PUBLIC_SITE_URL in .env (e.g. https://www.yourdomain.com) */
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.scholargrid.org"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://scholargrid.org"
 ).replace(/\/$/, "");
 
 const SLUG = "/blog/q1-research-paper-structure";

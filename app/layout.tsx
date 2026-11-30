@@ -3,26 +3,33 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+
 import { Analytics } from "@vercel/analytics/next";
 import ChatBotGate from "@/components/Chatbot";
 import SiteFooter from "@/components/SiteFooter";
 
+// Font Configuration
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
+  display: "swap",
 });
 
+// Website Configuration
+const SITE_URL = "https://scholargrid.org";
 const ADSENSE_CLIENT = "ca-pub-4708685236568228";
 const GA_MEASUREMENT_ID = "G-CT5CX80D93";
 
@@ -32,39 +39,59 @@ const GOOGLE_SCHOLAR_URL =
 const RESEARCHGATE_URL =
   "https://www.researchgate.net/profile/Hamza-Iqbal-19?ev=hdr_xprf";
 
+// Global SEO Metadata
 export const metadata: Metadata = {
-  metadataBase: new URL("https://scholargrid.org"),
+  metadataBase: new URL(SITE_URL),
+
   title: {
     default:
-      "ScholarGrid | Academic Writing, LaTeX & Research Guides for PhD Scholars",
+      "ScholarGrid | Academic Research, Scientific Computing & Writing Guides",
     template: "%s | ScholarGrid",
   },
+
   description:
-    "Free guides for PhD scholars and researchers: Q1/Q2 paper structure, Elsevier and IEEE formatting, LaTeX, MATLAB and Python figures, and systematic literature reviews.",
+    "Explore free academic research guides covering scientific writing, Q1/Q2 journal publications, LaTeX, MATLAB, Python visualization, applied mathematics, artificial intelligence, and systematic literature reviews.",
+
+  applicationName: "ScholarGrid",
+
   keywords: [
-    "Academic Writing Guides",
-    "Q1 Research Paper Structure",
-    "Manuscript Formatting",
-    "Elsevier IEEE Formatting",
-    "LaTeX Guide",
-    "MATLAB Python Visualization",
-    "Systematic Literature Review",
-    "Journal Selection",
-    "PhD Research Support",
+    "academic research",
+    "academic writing",
+    "Q1 research paper structure",
+    "Q2 journal publication",
+    "scientific writing",
+    "manuscript formatting",
+    "Elsevier formatting",
+    "IEEE formatting",
+    "LaTeX research guide",
+    "MATLAB scientific visualization",
+    "Python scientific visualization",
+    "systematic literature review",
+    "applied mathematics",
+    "artificial intelligence in research",
+    "computational science",
     "ScholarGrid",
   ],
-  authors: [{ name: "ScholarGrid", url: "https://scholargrid.org" }],
+
+  authors: [
+    {
+      name: "ScholarGrid",
+      url: SITE_URL,
+    },
+  ],
+
   creator: "ScholarGrid",
   publisher: "ScholarGrid",
-  alternates: {
-    canonical: "./",
-  },
+
   verification: {
     google: "R-joaBU6oK5Y2WxN_RDz7f63hpLWrLt7CMKTBX6tzV8",
   },
+
   other: {
     "google-adsense-account": ADSENSE_CLIENT,
   },
+
+  // Search Engine Indexing
   robots: {
     index: true,
     follow: true,
@@ -76,45 +103,85 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
+  // Open Graph Metadata
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://scholargrid.org",
+    url: SITE_URL,
     siteName: "ScholarGrid",
-    title: "ScholarGrid | Academic Writing, LaTeX & Research Guides",
+
+    title:
+      "ScholarGrid | Academic Research, Scientific Computing & Writing Guides",
+
     description:
-      "Practical guides on Q1/Q2 paper structure, journal formatting, LaTeX, computational figures, and literature reviews for PhD scholars.",
+      "Free educational resources for researchers covering academic writing, scientific computing, manuscript preparation, LaTeX, MATLAB, Python, and research methodology.",
+
     images: [
       {
         url: "/logo.png",
-        width: 1200,
-        height: 630,
-        alt: "ScholarGrid academic research guides",
+        alt: "ScholarGrid - Academic Research and Scientific Knowledge",
       },
     ],
   },
+
+  // Twitter / X Metadata
   twitter: {
     card: "summary_large_image",
-    title: "ScholarGrid | Academic Writing, LaTeX & Research Guides",
+
+    title:
+      "ScholarGrid | Academic Research & Scientific Computing",
+
     description:
-      "Practical guides for PhD scholars on manuscript structure, formatting, LaTeX, and literature reviews.",
+      "Explore practical academic research guides, scientific writing resources, computational methods, and publication guidance.",
+
     images: ["/logo.png"],
   },
 };
 
+// Structured Data: Organization + Website
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "ScholarGrid",
-  url: "https://scholargrid.org",
-  logo: "https://scholargrid.org/logo.png",
-  sameAs: [
-    "https://www.youtube.com/@scholargrid",
-    GOOGLE_SCHOLAR_URL,
-    RESEARCHGATE_URL,
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+
+      name: "ScholarGrid",
+      url: SITE_URL,
+
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+      },
+
+      description:
+        "An educational knowledge platform publishing resources on academic research, scientific writing, applied mathematics, artificial intelligence, computational science, and scientific publishing.",
+
+      sameAs: [
+        "https://www.youtube.com/@scholargrid",
+        GOOGLE_SCHOLAR_URL,
+        RESEARCHGATE_URL,
+      ],
+    },
+
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+
+      name: "ScholarGrid",
+      url: SITE_URL,
+
+      description:
+        "Academic research, scientific computing, educational guides, and research methodology resources.",
+
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+
+      inLanguage: "en",
+    },
   ],
-  description:
-    "Academic knowledge platform with guides on research paper structure, journal formatting, LaTeX, computational visualization, and literature reviews for PhD scholars and researchers.",
 };
 
 export default function RootLayout({
@@ -122,6 +189,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Safely serialize structured data
+  const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
   return (
     <html
       lang="en"
@@ -146,9 +216,13 @@ export default function RootLayout({
           `}
         </Script>
 
+        {/* Main Website Content */}
         {children}
 
+        {/* Global Footer */}
         <SiteFooter />
+
+        {/* Chatbot */}
         <ChatBotGate />
 
         {/* Vercel Analytics */}
@@ -161,11 +235,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
-        {/* JSON-LD */}
+        {/* Structured Data: JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd),
+            __html: safeJsonLd,
           }}
         />
 

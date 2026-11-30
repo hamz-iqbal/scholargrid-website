@@ -22,7 +22,7 @@ import {
 
 /* Set NEXT_PUBLIC_SITE_URL in .env if your domain differs (no trailing slash) */
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.scholargrid.org"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://scholargrid.org"
 ).replace(/\/$/, "");
 
 const SLUG = "/blog/ai-in-scientific-research";
