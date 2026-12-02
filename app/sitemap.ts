@@ -1,7 +1,8 @@
-
 import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://scholargrid.org";
+
+type SitemapEntry = MetadataRoute.Sitemap[number];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Core website pages
@@ -15,6 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}/blog`,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/about`,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${BASE_URL}/contact`,
@@ -33,25 +39,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // All published blog articles
-  const blogSlugs = [
-    "ai-in-scientific-research",
-    "best-ai-tools-for-literature-review",
-    "contour-visualizations",
-    "fast-review-q1-q2-journals",
-    "formatting-guide",
-    "identify-a-real-research-gap",
-    "organize-research-papers-and-notes",
-    "paper-rejection-reasons",
-    "python-vs-matlab-scientific-computing",
-    "q1-q2-manuscript-formatting-avoid-rejection",
-    "q1-research-paper-structure",
-    "systematic-literature-review-guide",
+  // All published blog articles.
+  // lastModified: "YYYY-MM-DD". Sirf asli date likhein, warna khali chhod dein.
+  const blogPosts: { slug: string; lastModified?: string }[] = [
+    { slug: "ai-in-scientific-research", lastModified: "2026-11-18" },
+    { slug: "best-ai-tools-for-literature-review" },
+    { slug: "contour-visualizations" },
+    { slug: "fast-review-q1-q2-journals" },
+    { slug: "formatting-guide" },
+    { slug: "identify-a-real-research-gap" },
+    { slug: "organize-research-papers-and-notes" },
+    { slug: "paper-rejection-reasons" },
+    { slug: "python-vs-matlab-scientific-computing", lastModified: "2026-11-21" },
+    { slug: "q1-q2-manuscript-formatting-avoid-rejection" },
+    { slug: "q1-research-paper-structure" },
+    { slug: "systematic-literature-review-guide" },
+    { slug: "ai-literature-review-q1-rejection" },
+    {
+      slug: "nsf-nih-ai-research-proposal-compliance-guide-2027",
+      lastModified: "2026-12-03",
+    },
   ];
 
-  const blogPages: MetadataRoute.Sitemap = blogSlugs.map(
-    (slug) => ({
+  const blogPages: MetadataRoute.Sitemap = blogPosts.map(
+    ({ slug, lastModified }): SitemapEntry => ({
       url: `${BASE_URL}/blog/${slug}`,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: "monthly",
       priority: 0.8,
     })

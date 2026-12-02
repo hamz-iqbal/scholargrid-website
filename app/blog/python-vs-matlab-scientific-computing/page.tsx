@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     publishedTime: "2026-11-21T00:00:00Z",
     modifiedTime: "2026-11-21T00:00:00Z",
-    authors: ["ScholarGrid Technical Team"],
+    authors: ["ScholarGrid Research Team"],
   },
   twitter: {
     card: "summary",
@@ -129,7 +129,7 @@ const jsonLd = {
       dateModified: "2026-11-21",
       inLanguage: "en",
       mainEntityOfPage: PAGE_URL,
-      author: { "@type": "Organization", name: "ScholarGrid Technical Team" },
+      author: { "@type": "Organization", name: "ScholarGrid Research Team" },
       publisher: {
         "@type": "Organization",
         name: "ScholarGrid",
@@ -927,7 +927,7 @@ print("matches MATLAB reference:", ok)
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-950">ScholarGrid Technical Team</p>
+                  <p className="text-sm font-bold text-slate-950">ScholarGrid Research Team</p>
                   <p className="mt-0.5 text-xs text-slate-500">Scientific Computing and Research Methods</p>
                 </div>
               </div>

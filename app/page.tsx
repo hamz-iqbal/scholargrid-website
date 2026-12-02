@@ -79,39 +79,43 @@ const blogPosts = [
     desc: "Where AI helps in research, which tools to use, a worked physics-informed neural network example, and the limits and ethics of responsible use.",
     href: "/blog/ai-in-scientific-research",
   },
-   {
+  {
     tag: "Python vs MATLAB",
     title:
       "Python vs MATLAB for Scientific Computing in 2026: The Ultimate Guide",
     desc: "Compare Python and MATLAB for numerical solvers, visualization, machine learning, and cost to choose the best tool for research.",
     href: "/blog/python-vs-matlab-scientific-computing",
   },
-    {
+  {
     tag: "AI for Literature Review",
     title:
       "7 Best AI Tools to Automate Literature Review & Paper Discovery in 2026",
     desc: "Streamline your academic literature review with the best AI tools of 2026. Map citation networks, synthesize papers, and write thesis background faster.",
     href: "/blog/best-ai-tools-for-literature-review",
   },
-  {tag: "Research Gap",
+  {
+    tag: "Research Gap",
     title:
       "How to Identify a Real Research Gap From Literature (Without Guesswork)",
     desc: "Stop guessing your research topic. Learn a practical, step-by-step framework to identify real literature gaps, structure original research questions, and avoid rejection.",
     href: "/blog/identify-a-real-research-gap",
   },
-  {tag: "Academic Productivity",
+  {
+    tag: "Academic Productivity",
     title:
       "How to Organize Research Papers and Notes Without Losing Track",
     desc: "Discover a practical workflow for scholars to organize research papers, PDFs, and notes effortlessly using folder hierarchies, reference managers, and literature matrices.",
     href: "/blog/organize-research-papers-and-notes",
   },
-  {tag: "Literature Review Methodology",
+  {
+    tag: "Literature Review Methodology",
     title:
       "Beyond ChatGPT: Why 80% of AI-Generated Literature Reviews Get Rejected by Q1 Journals (And How to Fix It)",
     desc: "Discover hidden flaws in AI-generated literature reviews causing journal rejections and apply structured synthesis protocols to produce publishable, Q1-standard research papers.",
     href: "/blog/ai-literature-review-q1-rejection",
   },
-  {tag: "NSF NIH grant compliance",
+  {
+    tag: "NSF NIH grant compliance",
     title:
       "NSF & NIH Funding Guidelines 2027: How to Use AI in Research Proposals Without Violating Federal Rules",
     desc: "Learn how to use AI in NSF and NIH proposals compliantly: disclosure rules, peer review confidentiality, citation verification, and a ready-to-use audit checklist.",
@@ -375,6 +379,9 @@ export default function ScholarGridLandingPage() {
             <a href="#faq" className="transition hover:text-blue-800">
               FAQ
             </a>
+            <Link href="/about-us" className="transition hover:text-blue-800">
+              About Us
+            </Link>
           </div>
 
           <Link
@@ -758,6 +765,18 @@ export default function ScholarGridLandingPage() {
                 );
               })}
             </ul>
+
+            <p className="mt-8 text-sm leading-7 text-slate-600">
+              The guides are written by Hamza Iqbal and Maryam Jawaid, working
+              researchers in artificial intelligence and data analysis.{" "}
+              <Link
+                href="/about-us"
+                className="inline-flex items-center gap-1.5 font-bold text-blue-900 hover:underline"
+              >
+                Meet the team
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </p>
           </div>
         </section>
 
