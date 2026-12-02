@@ -105,6 +105,12 @@ const blogPosts = [
     desc: "Discover a practical workflow for scholars to organize research papers, PDFs, and notes effortlessly using folder hierarchies, reference managers, and literature matrices.",
     href: "/blog/organize-research-papers-and-notes",
   },
+  {tag: "Literature Review Methodology",
+    title:
+      "Beyond ChatGPT: Why 80% of AI-Generated Literature Reviews Get Rejected by Q1 Journals (And How to Fix It)",
+    desc: "Discover hidden flaws in AI-generated literature reviews causing journal rejections and apply structured synthesis protocols to produce publishable, Q1-standard research papers.",
+    href: "/blog/ai-literature-review-q1-rejection",
+  },
 ];
 
 const featuredPost = blogPosts[0];

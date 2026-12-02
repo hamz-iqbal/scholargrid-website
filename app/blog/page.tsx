@@ -111,6 +111,15 @@ const articles = [
       "Master scientific literature organization. Learn how to manage research files, automate citations, and structure reading notes without feeling overwhelmed during your literature review.",
     href: "/blog/organize-research-papers-and-notes",
   },
+     {
+    number: "13",
+    category: "AI in Academic Research",
+    title:
+      "Beyond ChatGPT: Fix AI Literature Review Rejections in Q1 Journals",
+    description:
+      "Learn why 80% of AI literature reviews face Q1 journal rejections and master the human-in-the-loop framework to build methodology-rigorous, publish-ready academic syntheses.",
+    href: "/blog/ai-literature-review-q1-rejection",
+  },
 ];
 
 export default function BlogPage() {
