@@ -111,6 +111,12 @@ const blogPosts = [
     desc: "Discover hidden flaws in AI-generated literature reviews causing journal rejections and apply structured synthesis protocols to produce publishable, Q1-standard research papers.",
     href: "/blog/ai-literature-review-q1-rejection",
   },
+  {tag: "NSF NIH grant compliance",
+    title:
+      "NSF & NIH Funding Guidelines 2027: How to Use AI in Research Proposals Without Violating Federal Rules",
+    desc: "Learn how to use AI in NSF and NIH proposals compliantly: disclosure rules, peer review confidentiality, citation verification, and a ready-to-use audit checklist.",
+    href: "/blog/nsf-nih-ai-research-proposal-compliance-guide-2027",
+  },
 ];
 
 const featuredPost = blogPosts[0];

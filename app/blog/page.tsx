@@ -120,6 +120,15 @@ const articles = [
       "Learn why 80% of AI literature reviews face Q1 journal rejections and master the human-in-the-loop framework to build methodology-rigorous, publish-ready academic syntheses.",
     href: "/blog/ai-literature-review-q1-rejection",
   },
+   {
+    number: "14",
+    category: "AI in research proposals",
+    title:
+      "How to Use AI in NSF and NIH Grant Proposals: The 2027 Federal Compliance Guide",
+    description:
+      "A compliance officer's guide to NSF and NIH AI policy for 2027, covering originality rules, data protection, hallucinated citations, and a copy-paste disclosure template.",
+    href: "/blog/nsf-nih-ai-research-proposal-compliance-guide-2027",
+   },
 ];
 
 export default function BlogPage() {
