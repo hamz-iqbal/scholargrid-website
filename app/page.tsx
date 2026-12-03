@@ -14,6 +14,8 @@ import {
   Layers,
   Sigma,
   PenLine,
+  Menu,
+  X,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------
@@ -102,8 +104,7 @@ const blogPosts = [
   },
   {
     tag: "Academic Productivity",
-    title:
-      "How to Organize Research Papers and Notes Without Losing Track",
+    title: "How to Organize Research Papers and Notes Without Losing Track",
     desc: "Discover a practical workflow for scholars to organize research papers, PDFs, and notes effortlessly using folder hierarchies, reference managers, and literature matrices.",
     href: "/blog/organize-research-papers-and-notes",
   },
@@ -120,7 +121,7 @@ const blogPosts = [
       "NSF & NIH Funding Guidelines 2027: How to Use AI in Research Proposals Without Violating Federal Rules",
     desc: "Learn how to use AI in NSF and NIH proposals compliantly: disclosure rules, peer review confidentiality, citation verification, and a ready-to-use audit checklist.",
     href: "/blog/nsf-nih-ai-research-proposal-compliance-guide-2027",
-  }, 
+  },
   {
     tag: "literature review matrix",
     title:
@@ -128,8 +129,7 @@ const blogPosts = [
     desc: "Learn how to build a literature review extraction matrix in Notion and Excel, with column design, formulas, common pitfalls, and a free copy-ready template.",
     href: "/blog/literature-review-extraction-matrix-notion-excel",
   },
-
-  ];
+];
 
 const featuredPost = blogPosts[0];
 const gridPosts = blogPosts.slice(1);
@@ -147,6 +147,15 @@ const startHere = [
     label: "Avoid desk rejection",
     href: "/blog/paper-rejection-reasons",
   },
+];
+
+/* Main navigation links (shared by the desktop bar and the mobile menu) */
+const navLinks = [
+  { label: "Knowledge Library", href: "#library", external: false },
+  { label: "Coverage", href: "#coverage", external: false },
+  { label: "Topics", href: "#topics", external: false },
+  { label: "FAQ", href: "#faq", external: false },
+  { label: "About Us", href: "/about-us", external: true },
 ];
 
 /* Educational coverage areas (replaces the old "services" list) */
@@ -317,6 +326,9 @@ function SectionHeading({
 
 export default function ScholarGridLandingPage() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -360,7 +372,11 @@ export default function ScholarGridLandingPage() {
         className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="flex shrink-0 items-center gap-2.5"
+          >
             <Image
               src="/logo.png"
               alt="ScholarGrid logo"
@@ -374,32 +390,97 @@ export default function ScholarGridLandingPage() {
             </span>
           </Link>
 
+          {/* Desktop links */}
           <div className="hidden items-center gap-7 text-sm font-medium text-slate-600 lg:flex">
-            <a href="#library" className="transition hover:text-blue-800">
-              Knowledge Library
-            </a>
-            <a href="#coverage" className="transition hover:text-blue-800">
-              Coverage
-            </a>
-            <a href="#topics" className="transition hover:text-blue-800">
-              Topics
-            </a>
-            <a href="#faq" className="transition hover:text-blue-800">
-              FAQ
-            </a>
-            <Link href="/about-us" className="transition hover:text-blue-800">
-              About Us
-            </Link>
+            {navLinks.map((item) =>
+              item.external ? (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="transition hover:text-blue-800"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="transition hover:text-blue-800"
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </div>
 
-          <Link
-            href="/blog"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:px-5 sm:text-sm"
-          >
-            Open the Library
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+          <div className="flex shrink-0 items-center gap-3">
+            {/* The call-to-action button moves into the menu on small phones */}
+            <Link
+              href="/blog"
+              className="hidden shrink-0 items-center gap-2 rounded-lg bg-blue-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:inline-flex"
+            >
+              Open the Library
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+
+            {/* Mobile menu button (three-line icon) */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex items-center rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 lg:hidden"
+            >
+              {menuOpen ? (
+                <X size={20} aria-hidden="true" />
+              ) : (
+                <Menu size={20} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile menu panel */}
+        {menuOpen && (
+          <div
+            id="mobile-menu"
+            className="absolute left-0 right-0 top-full border-t border-slate-200 bg-white px-6 py-4 shadow-md lg:hidden"
+          >
+            <div className="flex flex-col gap-4 text-sm font-medium text-slate-700">
+              {navLinks.map((item) =>
+                item.external ? (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className="transition hover:text-blue-800"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className="transition hover:text-blue-800"
+                  >
+                    {item.label}
+                  </a>
+                )
+              )}
+
+              <Link
+                href="/blog"
+                onClick={closeMenu}
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-blue-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-950 sm:hidden"
+              >
+                Open the Library
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        )}
       </nav>
 
       <main>
