@@ -28,23 +28,33 @@ const SITE_URL = (
 const SLUG = "/blog/python-vs-matlab-scientific-computing";
 const PAGE_URL = `${SITE_URL}${SLUG}`;
 
-const TITLE =
-  "Python vs MATLAB for Scientific Computing: Which Is Better in 2026?";
+const PUBLISHED = "2026-11-21";
+const MODIFIED = "2026-12-03";
+
+const TITLE = "Python vs MATLAB & Scikit-learn vs MATLAB: 2026 Comparison";
+const H1 =
+  "Python vs MATLAB for Scientific Computing, and Scikit-learn vs MATLAB for Machine Learning";
 const DESCRIPTION =
-  "Python vs MATLAB for scientific computing: reproducible stiff-ODE measurements, Jacobian and tolerance checks, visualization, machine learning, performance profiling, cost, migration and a pilot-task decision method for 2026.";
+  "Python vs MATLAB for scientific computing and Scikit-learn vs MATLAB for machine learning: solvers, ML workflows, cost, migration and a reproducible stiff-ODE test.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
     "Python vs MATLAB",
-    "Python or MATLAB for engineering",
+    "Scikit-learn vs MATLAB",
+    "MATLAB vs Scikit-learn",
+    "Scikit-learn vs MATLAB for machine learning",
     "Python vs MATLAB for scientific computing",
+    "MATLAB vs Python for machine learning",
+    "MATLAB vs Python for data science",
+    "MATLAB machine learning toolbox",
+    "Python machine learning libraries",
+    "Python or MATLAB for engineering",
     "MATLAB alternatives",
     "SciPy vs MATLAB ODE solvers",
     "stiff ODE solve_ivp ode15s",
     "Matplotlib vs MATLAB plotting",
-    "MATLAB machine learning vs scikit-learn",
     "MATLAB cost vs Python",
     "MATLAB to Python migration",
   ],
@@ -56,8 +66,8 @@ export const metadata: Metadata = {
     siteName: "ScholarGrid",
     title: `${TITLE} | ScholarGrid`,
     description: DESCRIPTION,
-    publishedTime: "2026-11-21T00:00:00Z",
-    modifiedTime: "2026-11-21T00:00:00Z",
+    publishedTime: `${PUBLISHED}T00:00:00Z`,
+    modifiedTime: `${MODIFIED}T00:00:00Z`,
     authors: ["ScholarGrid Research Team"],
   },
   twitter: {
@@ -99,6 +109,26 @@ const faqs: Faq[] = [
     a: "Python has the broadest ecosystem for machine-learning research, including scikit-learn, PyTorch, TensorFlow and JAX. MATLAB provides the Statistics and Machine Learning Toolbox and the Deep Learning Toolbox with interactive apps, and can exchange models with Python through ONNX and interoperability features.",
   },
   {
+    q: "What is the difference between Scikit-learn and MATLAB?",
+    a: "Scikit-learn is an open-source Python library for classical machine learning, built on NumPy and SciPy. MATLAB is a complete numerical computing environment whose machine-learning functions live mainly in the Statistics and Machine Learning Toolbox and the Deep Learning Toolbox, alongside optimization, signal processing and Simulink. The fairer comparison is scikit-learn against those toolboxes, or Python's whole scientific stack against MATLAB's product family.",
+  },
+  {
+    q: "Is Scikit-learn better than MATLAB for machine learning?",
+    a: "Neither is better in general. Both cover standard regression, classification, clustering and dimensionality reduction. Scikit-learn is free, scriptable and part of the open Python ecosystem, while MATLAB offers interactive apps, integrated documentation and links to Simulink and code generation. With the same algorithm, data and settings, accuracy should be comparable, so the practical differences are workflow, licensing and integration.",
+  },
+  {
+    q: "MATLAB vs Scikit-learn: which should I use for a research project?",
+    a: "Use scikit-learn if your work is mainly tabular machine learning, you want open and shareable code, and you do not depend on Simulink. Use MATLAB's toolboxes if machine learning is one stage in an existing MATLAB or Simulink workflow, or if your lab is already licensed and trained on it. Prototype one real task in both and compare correctness, effort and reproducibility.",
+  },
+  {
+    q: "Do Scikit-learn and MATLAB give the same results?",
+    a: "Only when the algorithm, data splits, preprocessing, random seeds and hyperparameters match. Deterministic methods such as ordinary least squares should agree to floating-point precision. Methods that use randomness or different defaults, such as random forests and cross-validation folds, will differ slightly, so compare on identical splits where possible and report the spread.",
+  },
+  {
+    q: "Which is better for data science, MATLAB or Python?",
+    a: "Python is the more common choice for data science because pandas, scikit-learn and statsmodels form an open, widely documented stack. MATLAB suits engineers who already work with tables, signals and Simulink models and want one licensed environment. Many teams use Python for data preparation and modelling and MATLAB for simulation, then exchange data through shared formats.",
+  },
+  {
     q: "Can I use Python and MATLAB together?",
     a: "Yes. MATLAB can call Python libraries, and the MATLAB Engine API lets Python scripts start and control MATLAB. Data can also move through shared formats such as HDF5, CSV and MAT files. Document the versions of both tools so that the workflow can be reproduced.",
   },
@@ -123,11 +153,15 @@ const jsonLd = {
       "@type": "BlogPosting",
       "@id": `${PAGE_URL}#article`,
       headline: TITLE,
+      alternativeHeadline: H1,
       description: DESCRIPTION,
       articleSection: "Programming & Scientific Computing",
-      datePublished: "2026-11-21",
-      dateModified: "2026-11-21",
+      keywords:
+        "Python vs MATLAB, Scikit-learn vs MATLAB, MATLAB vs Scikit-learn, scientific computing, machine learning",
+      datePublished: PUBLISHED,
+      dateModified: MODIFIED,
       inLanguage: "en",
+      image: [`${SITE_URL}/blogs/fig49.png`],
       mainEntityOfPage: PAGE_URL,
       author: { "@type": "Organization", name: "ScholarGrid Research Team" },
       publisher: {
@@ -149,7 +183,7 @@ const jsonLd = {
         {
           "@type": "ListItem",
           position: 3,
-          name: "Python vs MATLAB for Scientific Computing",
+          name: "Python vs MATLAB and Scikit-learn vs MATLAB",
           item: PAGE_URL,
         },
       ],
@@ -175,7 +209,7 @@ const contents = [
   { id: "ecosystem", title: "Language Design and Ecosystem" },
   { id: "solvers", title: "Numerical Solvers" },
   { id: "visualization", title: "Visualization" },
-  { id: "ml", title: "Machine Learning and AI" },
+  { id: "ml", title: "Machine Learning: Scikit-learn vs MATLAB" },
   { id: "performance", title: "Performance" },
   { id: "cost", title: "Cost, Licensing and Reproducibility" },
   { id: "applications", title: "Practical Applications" },
@@ -455,6 +489,7 @@ function ArticleBody() {
   const verdictRows = [
     ["Simulink and model-based design", "MATLAB", "Simulink is a MathWorks product, and Python has no direct one-to-one equivalent"],
     ["Machine-learning research and custom models", "Python", "PyTorch, TensorFlow, JAX and scikit-learn are developed in the open and widely used in research"],
+    ["Classical machine learning on tabular data", "Either", "Scikit-learn and the MATLAB toolboxes cover the standard methods; the deciding factors are licensing, openness and integration (see Section 05)"],
     ["Integrated, documented toolboxes", "MATLAB", "Desktop, editor, apps and toolboxes are documented and released together"],
     ["Free or open licensing", "Python", "Software is free, and reviewers can run the code without buying a licence"],
     ["Legacy lab or course code", "Usually the existing tool", "Rewriting working, validated code has a real cost; migrate only for a clear reason"],
@@ -538,6 +573,41 @@ function ArticleBody() {
     ["Model exchange", "importNetworkFromONNX and exportONNXNetwork", "torch.onnx.export and ONNX Runtime"],
   ];
 
+  const mlDiffRows = [
+    ["Scope", "A Python library for classical machine learning, preprocessing and model selection", "Machine learning inside a general numerical environment that also covers optimization, signal processing, control and Simulink"],
+    ["Interface", "Estimator objects with fit, predict and transform; pipelines chain the steps", "Functions that return model objects (fitctree, fitcsvm, fitrgp and similar), plus apps and Live Editor tasks"],
+    ["Interactive tools", "Notebooks and plotting libraries; no bundled graphical app", "Classification Learner and Regression Learner apps, which can generate code from a session"],
+    ["Deep learning", "Basic multilayer perceptrons only; PyTorch, TensorFlow or JAX for deep networks", "Deep Learning Toolbox, with ONNX import and export"],
+    ["Licensing", "Open source under a permissive BSD licence", "Commercial licence, with the toolboxes licensed separately"],
+    ["Deployment", "Python services; models persisted with joblib; ONNX through separate converters", "MATLAB Coder and MATLAB Compiler for supported functions"],
+    ["Extensibility", "Custom estimators follow the estimator API; very large third-party ecosystem", "Custom functions and classes; community code through Add-Ons and File Exchange"],
+    ["Reproducibility", "Pin library versions and set random_state", "Record the release and toolboxes with ver, and set rng seeds"],
+  ];
+
+  const mlAlgoRows = [
+    ["Linear and penalized models", "LinearRegression, Ridge, Lasso, ElasticNet, LogisticRegression", "fitlm, fitglm, lasso, ridge, fitrlinear, fitclinear"],
+    ["Support vector machines", "SVC, SVR", "fitcsvm, fitrsvm, fitcecoc for multiclass"],
+    ["Trees and ensembles", "DecisionTree, RandomForest, GradientBoosting, HistGradientBoosting", "fitctree, fitrtree, TreeBagger, fitcensemble, fitrensemble"],
+    ["Nearest neighbours", "KNeighborsClassifier, KNeighborsRegressor", "fitcknn, knnsearch"],
+    ["Naive Bayes", "GaussianNB and related variants", "fitcnb"],
+    ["Gaussian process regression", "GaussianProcessRegressor", "fitrgp"],
+    ["Clustering", "KMeans, DBSCAN, AgglomerativeClustering, GaussianMixture", "kmeans, dbscan, linkage, fitgmdist"],
+    ["Dimensionality reduction", "PCA, TruncatedSVD, TSNE", "pca, tsne"],
+  ];
+
+  const mlEvalRows = [
+    ["Cross-validation", "StratifiedKFold, cross_val_score, cross_validate", "cvpartition, the CrossVal and CVPartition options, kfoldLoss, kfoldPredict"],
+    ["Classification metrics", "accuracy_score, f1_score, classification_report", "loss, confusionmat, confusionchart"],
+    ["ROC and AUC", "roc_curve, roc_auc_score", "perfcurve"],
+    ["Regression metrics", "mean_squared_error, r2_score", "loss, kfoldLoss, and the Rsquared property of fitlm models"],
+    ["Feature importance", "permutation_importance, feature_importances_ for forests", "predictorImportance and out-of-bag permutation importance for tree ensembles"],
+  ];
+
+  const mlProsConsRows = [
+    ["Scikit-learn", "Free and open source; one consistent estimator interface; pipelines and model-selection tools built in; large community; easy to combine with pandas, SciPy and Matplotlib", "Classical methods only, so deep learning needs another framework; GPU support is limited; results depend on library versions you manage yourself"],
+    ["MATLAB", "Integrated apps, documentation and toolboxes released together; direct links to Simulink, signal processing and code generation; one environment for the whole pipeline", "Licence cost, with toolboxes licensed separately; smaller open research ecosystem for new methods; collaborators and reviewers need a licence or a compiled application"],
+  ];
+
   const perfToolRows = [
     ["Timing", "tic and toc, timeit", "time.perf_counter, timeit"],
     ["Profiling", "Profiler (profile on, profile viewer)", "cProfile, line_profiler, py-spy"],
@@ -549,6 +619,7 @@ function ArticleBody() {
   const costRows = [
     ["Software licence", "Commercial; individual, academic and campus options", "Free and open source; check each package licence"],
     ["Extra capabilities", "Toolboxes are separately licensed products", "Packages are free to install"],
+    ["Machine-learning tools", "Statistics and Machine Learning Toolbox and Deep Learning Toolbox, each a separate licence", "scikit-learn is open source; PyTorch, TensorFlow and JAX cover deep learning"],
     ["Release model", "R20XXa and R20XXb each year", "Python and each library release independently"],
     ["Support", "Vendor documentation and technical support", "Documentation, community forums, optional paid distributions"],
     ["Sharing with people who have no licence", "MATLAB Runtime can run compiled applications", "Anyone can install the environment from a requirements file"],
@@ -561,6 +632,7 @@ function ArticleBody() {
     ["CFD and heat transfer", "PDE Toolbox, custom finite-difference or finite-volume code", "FEniCS(x), scikit-fem, PyVista, ParaView scripting"],
     ["Image processing", "Image Processing Toolbox", "scikit-image, OpenCV"],
     ["Data science", "Statistics and Machine Learning Toolbox", "pandas, scikit-learn, statsmodels"],
+    ["Surrogate modelling", "fitrgp, fitrensemble", "GaussianProcessRegressor, GradientBoostingRegressor"],
     ["Embedded code generation", "MATLAB Coder and Simulink Coder", "Numba and Cython serve different goals"],
     ["Cluster computing", "Parallel Computing Toolbox", "mpi4py, Dask, joblib"],
   ];
@@ -671,6 +743,101 @@ mpl.rcParams.update({
   const matlabStyle = String.raw`set(groot,'defaultAxesFontSize',8);
 set(groot,'defaultAxesFontName','Times New Roman');
 set(groot,'defaultLineLineWidth',1);`;
+
+  /* ---- Machine-learning examples (Section 05) ---- */
+
+  const pythonLinReg = `import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+# Deterministic data, so MATLAB sees exactly the same inputs
+x = np.linspace(0, 10, 50).reshape(-1, 1)
+y = 3 + 2 * x.ravel() + 0.5 * np.sin(5 * x.ravel())
+
+model = LinearRegression().fit(x, y)
+print("intercept:", model.intercept_)
+print("slope:", model.coef_[0])
+print("R^2:", r2_score(y, model.predict(x)))`;
+
+  const matlabLinReg = String.raw`x = linspace(0,10,50)';
+y = 3 + 2*x + 0.5*sin(5*x);
+
+mdl = fitlm(x,y);                       % Statistics and Machine Learning Toolbox
+disp(mdl.Coefficients.Estimate)         % intercept, then slope
+disp(mdl.Rsquared.Ordinary)
+
+% Base MATLAB, no toolbox needed:
+b = [ones(size(x)) x] \ y;`;
+
+  const pythonKnn = `from sklearn.datasets import load_iris
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+
+# The scaler is fitted on each training fold only, because it sits inside the pipeline
+pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+scores = cross_val_score(pipe, X, y, cv=cv, scoring="accuracy")
+print("accuracy: %.3f +/- %.3f" % (scores.mean(), scores.std()))`;
+
+  const matlabKnn = String.raw`load fisheriris                  % meas (150x4 double), species (150x1 cell)
+rng(0);
+cv = cvpartition(species,'KFold',5);    % stratified by class label
+
+% 'Standardize' is part of the model, so it is refitted on each training fold
+mdl = fitcknn(meas,species,'NumNeighbors',5,'Standardize',true,'CVPartition',cv);
+fprintf('accuracy: %.3f\n', 1 - kfoldLoss(mdl));`;
+
+  const pythonRf = `from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+X, y = load_iris(return_X_y=True)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+
+rf = RandomForestClassifier(n_estimators=200, max_features=2,
+                            min_samples_leaf=1, random_state=0)
+scores = cross_val_score(rf, X, y, cv=cv, scoring="accuracy")
+print("accuracy: %.3f +/- %.3f" % (scores.mean(), scores.std()))`;
+
+  const matlabRf = String.raw`load fisheriris
+rng(0);
+cv = cvpartition(species,'KFold',5);
+
+% Sample 2 of the 4 predictors at each split, as in the Python example
+t = templateTree('NumVariablesToSample',2,'MinLeafSize',1);
+mdl = fitcensemble(meas,species,'Method','Bag','NumLearningCycles',200, ...
+                   'Learners',t,'CVPartition',cv);
+fprintf('accuracy: %.3f\n', 1 - kfoldLoss(mdl));`;
+
+  const pythonTune = `from sklearn.datasets import load_iris
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = load_iris(return_X_y=True)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+
+search = GridSearchCV(
+    DecisionTreeClassifier(random_state=0),
+    param_grid={"min_samples_leaf": [1, 2, 4, 8, 16]},
+    cv=cv, scoring="accuracy",
+)
+search.fit(X, y)
+print(search.best_params_, search.best_score_)   # best_score_ is optimistic`;
+
+  const matlabTune = String.raw`load fisheriris
+rng(0);
+
+% Bayesian optimization of the minimum leaf size, scored by 5-fold cross-validation
+mdl = fitctree(meas,species, ...
+    'OptimizeHyperparameters',{'MinLeafSize'}, ...
+    'HyperparameterOptimizationOptions',struct( ...
+        'KFold',5,'MaxObjectiveEvaluations',20, ...
+        'ShowPlots',false,'Verbose',0));
+disp(mdl.HyperparameterOptimizationResults.XAtMinObjective)`;
 
   const vectorizeMatlab = String.raw`total = 0;
 for i = 1:numel(x)
@@ -810,6 +977,21 @@ print("matches MATLAB reference:", ok)
       ONNX project, “Open Neural Network Exchange.”{" "}
       <Ext href="https://onnx.ai/">onnx.ai</Ext>
     </>,
+    <>
+      scikit-learn developers, “Cross-validation: evaluating estimator performance,” scikit-learn user guide.{" "}
+      <Ext href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn.org/stable/modules/cross_validation.html</Ext>
+    </>,
+    <>
+      MathWorks, “Statistics and Machine Learning Toolbox,” MATLAB documentation.{" "}
+      <Ext href="https://www.mathworks.com/help/stats/index.html">mathworks.com/help/stats/index.html</Ext>
+    </>,
+    <>
+      T. Hastie, R. Tibshirani, and J. Friedman, <i>The Elements of Statistical Learning</i>, 2nd ed. New York, NY, USA: Springer, 2009.{" "}
+      <Ext href="https://doi.org/10.1007/978-0-387-84858-7">doi:10.1007/978-0-387-84858-7</Ext>
+    </>,
+    <>
+      G. C. Cawley and N. L. C. Talbot, “On over-fitting in model selection and subsequent selection bias in performance evaluation,” <i>Journal of Machine Learning Research</i>, vol. 11, pp. 2079–2107, 2010.
+    </>,
   ];
 
   return (
@@ -895,22 +1077,27 @@ print("matches MATLAB reference:", ok)
               </span>
               <span className="flex items-center gap-1.5 text-xs text-slate-500">
                 <Calendar size={14} aria-hidden="true" />
-                <time dateTime="2026-11-21">November 2026</time>
+                <time dateTime={PUBLISHED}>Published November 2026</time>
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-slate-500">
+                <Calendar size={14} aria-hidden="true" />
+                <time dateTime={MODIFIED}>Updated December 2026</time>
               </span>
               <span className="flex items-center gap-1.5 text-xs text-slate-500">
                 <Clock size={14} aria-hidden="true" />
-                24 min read
+                28 min read
               </span>
             </div>
 
-            <h1 className="max-w-4xl font-serif text-3xl font-bold leading-[1.2] tracking-tight text-slate-950 sm:text-4xl lg:text-[42px]">
-              Python vs MATLAB for Scientific Computing: Which Is Better in 2026?
+            <h1 className="max-w-4xl font-serif text-3xl font-bold leading-[1.2] tracking-tight text-slate-950 sm:text-4xl lg:text-[40px]">
+              {H1}
             </h1>
 
             <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               A practical comparison for engineering students, researchers and
               computational scientists: numerical solvers (with reproducible
-              measured data), visualization, machine learning, performance,
+              measured data), visualization, machine learning (including a
+              like-for-like look at scikit-learn and MATLAB), performance,
               cost, migration and real applications, so you can choose with
               evidence instead of habit.
             </p>
@@ -962,7 +1149,10 @@ print("matches MATLAB reference:", ok)
                 <p className="text-[15px] leading-[1.85] text-slate-700 sm:text-base">
                   The <strong>Python vs MATLAB</strong> question comes up in
                   almost every engineering department, and it is usually
-                  argued from habit instead of evidence. Both are mature.
+                  argued from habit instead of evidence. For machine-learning
+                  work it often narrows to <strong>Scikit-learn vs MATLAB</strong>,
+                  which is a slightly different comparison and gets its own
+                  treatment in Section 05. Both are mature.
                   MathWorks released MATLAB R2026b in September 2026{" "}
                   <Cite n={14} />, and the Python 3.14 series made the
                   free-threaded build an officially supported option{" "}
@@ -977,7 +1167,12 @@ print("matches MATLAB reference:", ok)
                   machine learning, performance, cost and practical
                   applications. It includes a benchmark we ran ourselves, shows
                   the same problem in both languages, and states clearly which
-                  claims are measured and which are general guidance.
+                  claims are measured and which are general guidance. The
+                  machine-learning section goes further and sets scikit-learn
+                  against MATLAB&apos;s Statistics and Machine Learning Toolbox
+                  for regression, preprocessing, random forests,
+                  cross-validation and hyperparameter search, with code you can
+                  run on both sides.
                 </p>
               </div>
 
@@ -1031,16 +1226,28 @@ print("matches MATLAB reference:", ok)
               adopt MATLAB just because a course used it.
             </p>
 
+            <p className={P}>
+              If your question is narrower, for example whether to use
+              scikit-learn or MATLAB for a regression or classification
+              project, skip ahead to the{" "}
+              <a href="#ml" className={linkClass}>
+                scikit-learn vs MATLAB comparison in Section 05
+              </a>
+              . The sections before it deal with the wider language and
+              ecosystem choice.
+            </p>
+
             {/* Ecosystem */}
             <SectionHeading id="ecosystem" number="02">
               Language Design and Ecosystem
             </SectionHeading>
 
             <p className={`${P} mt-4`}>
-              MATLAB is a matrix-oriented language sold with an integrated
-              desktop, a large set of separately licensed toolboxes, and
-              Simulink. Python is a general-purpose language whose scientific
-              abilities come from independent libraries, with NumPy providing
+              MATLAB is a matrix-oriented language for numerical computing,
+              sold with an integrated desktop, a large set of separately
+              licensed toolboxes, and Simulink. Python is a general-purpose
+              language whose scientific computing abilities come from
+              independent libraries, with NumPy providing
               the array foundation <Cite n={1} /> and SciPy the numerical
               algorithms <Cite n={2} />. Fig. 2 contrasts the structure.
             </p>
@@ -1368,13 +1575,15 @@ print("matches MATLAB reference:", ok)
 
             {/* ML */}
             <SectionHeading id="ml" number="05">
-              Machine Learning and AI
+              Machine Learning: Scikit-learn vs MATLAB and the Wider Python Ecosystem
             </SectionHeading>
 
             <p className={`${P} mt-4`}>
               Python is where most open machine-learning libraries are
-              developed: scikit-learn for classical methods <Cite n={6} />,
-              PyTorch <Cite n={7} />, TensorFlow and JAX for deep learning.
+              developed, and the Python machine learning libraries most
+              researchers meet first are scikit-learn for classical methods{" "}
+              <Cite n={6} />, then PyTorch <Cite n={7} />, TensorFlow and JAX
+              for deep learning.
               MATLAB provides the Statistics and Machine Learning Toolbox and
               the Deep Learning Toolbox with interactive apps that suit
               prototyping and teaching. The two are not isolated:
@@ -1385,8 +1594,8 @@ print("matches MATLAB reference:", ok)
 
             <ArticleFigure
               src="/blogs/fig54.png"
-              alt="Diagram of MATLAB and Python machine learning ecosystems with an interoperability layer between them"
-              caption="Fig. 6. Machine-learning ecosystems in MATLAB and Python, and the interoperability options between them."
+              alt="Diagram comparing scikit-learn and PyTorch in Python with the MATLAB machine learning toolboxes, with an interoperability layer between them"
+              caption="Fig. 6. Machine-learning ecosystems: scikit-learn and Python deep-learning frameworks versus the MATLAB toolboxes, and the interoperability options between them."
             />
 
             <DataTable
@@ -1400,6 +1609,208 @@ print("matches MATLAB reference:", ok)
               <Cite n={24} />, although not every layer or operator survives
               conversion, so validate the converted model by comparing its
               predictions with the original on the same inputs.
+            </p>
+
+            <SubHeading>Scikit-learn vs MATLAB: what each one actually is</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              Searches for scikit-learn vs MATLAB often compare two things of
+              different shape, so it helps to say so first. Scikit-learn{" "}
+              <Cite n={6} /> is a Python library for classical machine
+              learning: supervised and unsupervised estimators, preprocessing,
+              model selection and evaluation, all behind a consistent fit,
+              predict and transform interface. It is built on NumPy and SciPy,
+              and it deliberately leaves deep learning, plotting and
+              differential equations to other libraries. MATLAB is a complete
+              numerical computing environment. Its machine-learning functions
+              live mainly in the Statistics and Machine Learning Toolbox{" "}
+              <Cite n={26} /> and, for neural networks, the Deep Learning
+              Toolbox, next to optimization, signal processing, control and
+              Simulink.
+            </p>
+
+            <p className={P}>
+              Put differently, MATLAB vs scikit-learn is a comparison between
+              an environment and a library. The fairer like-for-like
+              comparison is scikit-learn against the MATLAB toolboxes, while
+              the broader Python vs MATLAB comparison, which the rest of this
+              article covers, sets the whole Python scientific stack against
+              the whole MATLAB product family.
+            </p>
+
+            <DataTable
+              caption="Fundamental differences between scikit-learn and the MATLAB machine-learning toolboxes"
+              headers={["Aspect", "Scikit-learn", "MATLAB machine-learning toolboxes"]}
+              rows={mlDiffRows}
+            />
+
+            <SubHeading>Algorithm coverage for regression, classification and clustering</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              Coverage of the standard methods is broad on both sides, so for
+              most tabular regression and classification problems the
+              algorithm list will not decide the matter. Names differ, and so
+              do defaults, which is where like-for-like comparisons usually go
+              wrong. The table gives starting points, not exact replacements.
+            </p>
+
+            <DataTable
+              caption="Common machine-learning methods in scikit-learn and the MATLAB Statistics and Machine Learning Toolbox"
+              headers={["Method family", "Scikit-learn", "MATLAB (Statistics and Machine Learning Toolbox)"]}
+              rows={mlAlgoRows}
+            />
+
+            <Callout title="About the code in this section">
+              The examples below are written so that both languages receive
+              the same data and equivalent settings. We have not run the
+              MATLAB versions for this article, and we report no accuracy or
+              timing results from either side, because fold assignments,
+              random streams and defaults differ between the two tools. Run
+              them in your own environment and record the versions.
+            </Callout>
+
+            <SubHeading>Regression: the same linear model in both</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              A linear model is the simplest honest comparison, because
+              ordinary least squares has a unique solution and both tools
+              should agree on the coefficients up to floating-point error. The
+              data below are generated deterministically so that both
+              languages see identical inputs.
+            </p>
+
+            <CodeBlock label="Python (scikit-learn): linear regression" code={pythonLinReg} />
+            <CodeBlock label="MATLAB: linear regression" code={matlabLinReg} />
+
+            <p className={P}>
+              Because both solve the same least-squares problem, a visible
+              difference in the coefficients points to a coding mistake, not
+              to a difference between platforms. Penalized models need more
+              care: the objective scaling and the standardization defaults
+              differ between functions, so read the documentation before
+              transferring a penalty value from one tool to the other.
+            </p>
+
+            <SubHeading>Data preprocessing and feature engineering</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              Preprocessing is where scikit-learn&apos;s design shows most
+              clearly. Transformers such as StandardScaler, OneHotEncoder and
+              SimpleImputer can be chained with an estimator in a Pipeline, so
+              that every step is fitted on the training data only. That
+              matters under cross-validation: if you scale the whole data set
+              first and cross-validate afterwards, information from the
+              validation folds leaks into training and the score is
+              optimistic. MATLAB handles scaling for many models through a
+              name-value argument such as <InlineCode>Standardize</InlineCode>,
+              which is part of the model and is refitted on each training fold
+              when you cross-validate. Other steps, such as imputing missing
+              values with <InlineCode>fillmissing</InlineCode> or encoding
+              categories, are applied by hand, so keeping them inside the
+              training folds is your responsibility.
+            </p>
+
+            <CodeBlock label="Python (scikit-learn): scaling inside a pipeline, k-nearest neighbours" code={pythonKnn} />
+            <CodeBlock label="MATLAB: standardization inside the model, k-nearest neighbours" code={matlabKnn} />
+
+            <p className={P}>
+              Do not expect identical accuracies from these two scripts. The
+              fold assignments differ, tie-breaking among neighbours can
+              differ, and the scaling is computed with slightly different
+              conventions. What you should expect is the same procedure:
+              standardize on the training data, fit, and score on held-out
+              folds.
+            </p>
+
+            <SubHeading>Classification and cross-validation with a random forest</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              A random forest is a useful test case because the algorithm is
+              well defined, yet the surrounding defaults are not guaranteed to
+              match between libraries: the number of trees, the number of
+              predictors sampled at each split, the minimum leaf size and the
+              random stream. The examples therefore set the number of trees,
+              the predictors per split and the leaf size explicitly, and use
+              stratified five-fold cross-validation in both.
+            </p>
+
+            <CodeBlock label="Python (scikit-learn): random forest with stratified 5-fold cross-validation" code={pythonRf} />
+            <CodeBlock label="MATLAB: bagged trees (random forest) with 5-fold cross-validation" code={matlabRf} />
+
+            <p className={P}>
+              The stratified folds keep class proportions similar in each
+              split, which matters for small or imbalanced data sets. The
+              general principles of resampling-based evaluation are the same
+              in both tools <Cite n={25} /> <Cite n={27} />. Because the
+              ensembles are random, report the spread across folds as well as
+              the mean, and fix the seed so that the run can be repeated.
+            </p>
+
+            <SubHeading>Hyperparameter optimization</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              In scikit-learn the standard route is GridSearchCV or
+              RandomizedSearchCV, which wrap any estimator or pipeline and
+              score every candidate by cross-validation. MATLAB&apos;s fitting
+              functions accept the <InlineCode>OptimizeHyperparameters</InlineCode>{" "}
+              option, which by default runs Bayesian optimization over the
+              supported parameters, and functions such as fitcauto and
+              fitrauto can also search over model types. Both approaches are
+              legitimate, but the search strategies differ, so the same
+              evaluation budget does not explore the same configurations.
+            </p>
+
+            <CodeBlock label="Python (scikit-learn): grid search over the minimum leaf size" code={pythonTune} />
+            <CodeBlock label="MATLAB: Bayesian optimization of the minimum leaf size" code={matlabTune} />
+
+            <p className={P}>
+              Whichever tool does the tuning, the cross-validation score of
+              the best configuration is optimistically biased, because the
+              same folds were used to choose it <Cite n={28} />. For a number
+              you intend to report, keep a test set that the search never saw,
+              or use nested cross-validation.
+            </p>
+
+            <SubHeading>Model evaluation beyond accuracy</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              Accuracy alone hides class imbalance and unequal error costs.
+              For classification, look at the confusion matrix, per-class
+              precision and recall, and the ROC curve or precision-recall
+              curve where they apply. For regression, report an error in the
+              units of the target alongside R². Both ecosystems provide the
+              pieces:
+            </p>
+
+            <DataTable
+              caption="Evaluation tools in scikit-learn and MATLAB"
+              headers={["Task", "Scikit-learn", "MATLAB"]}
+              rows={mlEvalRows}
+            />
+
+            <SubHeading>Advantages and limitations of each platform</SubHeading>
+
+            <DataTable
+              caption="Strengths and limitations of scikit-learn and the MATLAB machine-learning toolboxes"
+              headers={["Platform", "Strengths", "Limitations"]}
+              rows={mlProsConsRows}
+            />
+
+            <SubHeading>Which platform should researchers choose for machine learning?</SubHeading>
+
+            <p className={`${P} mt-3`}>
+              A reasonable rule of thumb: if your project is mainly tabular
+              regression, classification or clustering, you want to share code
+              openly, and you do not need Simulink, scikit-learn is usually
+              the lower-friction option. If machine learning is one stage in a
+              MATLAB or Simulink pipeline, with sensors, plant models, signal
+              processing or code generation around it, the MATLAB toolboxes
+              keep everything in one place. Neither choice limits accuracy as
+              such: with the same algorithm, the same data and matched
+              settings, results should be comparable, and the differences you
+              see usually come from defaults, random streams and
+              preprocessing. The one-week pilot in Section 10 is the quickest
+              way to settle it for your own data.
             </p>
 
             <p className={P}>
@@ -1576,6 +1987,14 @@ print("matches MATLAB reference:", ok)
                 open-source finite-element and visualization pipelines.
               </Check>
               <Check>
+                <strong>Surrogate models in engineering and applied mathematics.</strong>{" "}
+                Regression models such as Gaussian processes and boosted trees
+                are often fitted to expensive simulation results, and both
+                scikit-learn and the MATLAB toolboxes support this workflow.
+                The deciding factor is usually where the simulation lives, not
+                which library fits the surrogate.
+              </Check>
+              <Check>
                 <strong>Signal and image processing.</strong> Both have mature
                 toolsets; the choice often follows existing lab code.
               </Check>
@@ -1681,7 +2100,8 @@ print("matches MATLAB reference:", ok)
 
             <p className={`${P} mt-3`}>
               If the choice is still unclear, pick one real task from your
-              project, such as a solver, a data-processing step or a figure,
+              project, such as a solver, a data-processing step, a
+              cross-validated model or a figure,
               and implement it in both tools. Score the two attempts with the
               same criteria, and decide on the evidence:
             </p>
@@ -1694,7 +2114,7 @@ print("matches MATLAB reference:", ok)
 
             {/* FAQ */}
             <SectionHeading id="faq">
-              Frequently Asked Questions About Python vs MATLAB
+              Frequently Asked Questions: Python vs MATLAB and Scikit-learn vs MATLAB
             </SectionHeading>
 
             <div className="mt-6 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200">
@@ -1741,7 +2161,12 @@ print("matches MATLAB reference:", ok)
                 your constraints. MATLAB is strongest where Simulink,
                 integrated toolboxes and vendor support matter. Python is
                 strongest where open libraries, machine-learning research,
-                free licensing and broad reproducibility matter. Our measured
+                free licensing and broad reproducibility matter. For machine
+                learning specifically, scikit-learn and MATLAB&apos;s toolboxes
+                both handle the standard regression, classification and
+                clustering methods well, so the choice comes down to
+                licensing, openness and how the models fit into the rest of
+                your workflow. Our measured
                 stiff-ODE test showed that choosing the right solver class
                 mattered far more than the language, and the same applies to
                 most decisions in scientific computing. Prototype a real task
@@ -1819,6 +2244,8 @@ print("matches MATLAB reference:", ok)
                 Software versions, release dates and library behaviour change
                 over time. The measured counts in this article were obtained
                 with NumPy 2.5.4 and SciPy 1.18.1, and no MATLAB measurements
+                are reported. The machine-learning code examples in Section 05
+                are provided for you to run, and no numerical results from them
                 are reported. Confirm current details in each project&apos;s own
                 documentation before relying on them.
               </p>
@@ -1945,10 +2372,6 @@ print("matches MATLAB reference:", ok)
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Page (server component: exports metadata and renders JSON-LD)       */
-/* ------------------------------------------------------------------ */
 
 export default function Page() {
   return (
