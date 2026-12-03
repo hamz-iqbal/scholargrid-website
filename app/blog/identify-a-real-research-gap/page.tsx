@@ -25,7 +25,7 @@ const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://scholargrid.org"
 ).replace(/\/$/, "");
 
-const SLUG = "/blog/how-to-identify-research-gap";
+const SLUG = "/blog/identify-a-real-research-gap";
 const PAGE_URL = `${SITE_URL}${SLUG}`;
 
 const TITLE =
@@ -1659,7 +1659,7 @@ function ArticleBody() {
           <nav aria-label="Research resources">
             <p className="text-sm font-semibold text-white">Research Resources</p>
             <ul className="mt-4 space-y-2.5 text-[13px]">
-              <li><Link href="/blog/how-to-identify-research-gap" className="transition hover:text-white">Identify a Research Gap</Link></li>
+              <li><Link href="/blog/identify-a-real-research-gap" className="transition hover:text-white">Identify a Research Gap</Link></li>
               <li><Link href="/blog/systematic-literature-review-guide" className="transition hover:text-white">Literature Review Guide</Link></li>
               <li><Link href="/blog/q1-research-paper-structure" className="transition hover:text-white">Q1 Research Paper Structure</Link></li>
               <li><Link href="/blog/paper-rejection-reasons" className="transition hover:text-white">Journal Rejection Guide</Link></li>
