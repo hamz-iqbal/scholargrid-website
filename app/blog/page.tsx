@@ -129,6 +129,16 @@ const articles = [
       "A compliance officer's guide to NSF and NIH AI policy for 2027, covering originality rules, data protection, hallucinated citations, and a copy-paste disclosure template.",
     href: "/blog/nsf-nih-ai-research-proposal-compliance-guide-2027",
    },
+   {
+    number: "15",
+    category: "Notion and Excel for research",
+    title:
+      "How to Build a Literature Review Extraction Matrix in Notion & Excel (Free Template)",
+    description:
+      "A practical guide to designing and checking a literature review extraction matrix in Notion or Excel, with a free template and tips for accurate extraction.",
+    href: "/blog/literature-review-extraction-matrix-notion-excel",
+   },
+   
 ];
 
 export default function BlogPage() {

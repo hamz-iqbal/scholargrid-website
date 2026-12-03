@@ -55,10 +55,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { slug: "q1-research-paper-structure" },
     { slug: "systematic-literature-review-guide" },
     { slug: "ai-literature-review-q1-rejection" },
-    {
-      slug: "nsf-nih-ai-research-proposal-compliance-guide-2027",
+    {slug: "nsf-nih-ai-research-proposal-compliance-guide-2027",
       lastModified: "2026-12-03",
     },
+    {slug: "literature-review-extraction-matrix-notion-excel" ,lastModified: "2026-12-04",},
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map(

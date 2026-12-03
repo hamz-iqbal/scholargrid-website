@@ -120,8 +120,16 @@ const blogPosts = [
       "NSF & NIH Funding Guidelines 2027: How to Use AI in Research Proposals Without Violating Federal Rules",
     desc: "Learn how to use AI in NSF and NIH proposals compliantly: disclosure rules, peer review confidentiality, citation verification, and a ready-to-use audit checklist.",
     href: "/blog/nsf-nih-ai-research-proposal-compliance-guide-2027",
+  }, 
+  {
+    tag: "literature review matrix",
+    title:
+      "Literature Review Extraction Matrix: A Step-by-Step Guide for Notion and Excel (Free Template)",
+    desc: "Learn how to build a literature review extraction matrix in Notion and Excel, with column design, formulas, common pitfalls, and a free copy-ready template.",
+    href: "/blog/literature-review-extraction-matrix-notion-excel",
   },
-];
+
+  ];
 
 const featuredPost = blogPosts[0];
 const gridPosts = blogPosts.slice(1);
