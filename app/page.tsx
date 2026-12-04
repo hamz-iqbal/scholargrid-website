@@ -129,6 +129,13 @@ const blogPosts = [
     desc: "Learn how to build a literature review extraction matrix in Notion and Excel, with column design, formulas, common pitfalls, and a free copy-ready template.",
     href: "/blog/literature-review-extraction-matrix-notion-excel",
   },
+  {
+    tag: "US Federal Research Compliance",
+    title:
+      "US Federal Research Compliance: AI Risks in Grant Writing",
+    desc: "Learn how US federal researchers can prevent AI hallucinations, protect sensitive research data, and maintain compliance when preparing grant proposals using artificial intelligence tools.",
+    href: "/blog/us-federal-research-compliance-ai-grant-writing",
+  },
 ];
 
 const featuredPost = blogPosts[0];

@@ -138,6 +138,15 @@ const articles = [
       "A practical guide to designing and checking a literature review extraction matrix in Notion or Excel, with a free template and tips for accurate extraction.",
     href: "/blog/literature-review-extraction-matrix-notion-excel",
    },
+     {
+    number: "16",
+    category: "AI in Grant Writing",
+    title:
+      "AI Hallucinations and Data Privacy in Federal Grant Writing",
+    description:
+      "Explore essential federal research compliance practices for responsible AI use in grant writing, including data privacy, source verification, confidentiality, and research integrity requirements.",
+    href: "/blog/us-federal-research-compliance-ai-grant-writing",
+   },
    
 ];
 
