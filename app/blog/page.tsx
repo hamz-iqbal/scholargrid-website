@@ -154,7 +154,7 @@ const articles = [
       "The PhD Guide to US Q1 Publishing: Reproducibility, Ethics, and AI Disclosure Rules",
     description:
       "Step-by-step roadmap to navigating high-impact US academic journals, meeting strict peer-review criteria, and avoiding desk rejection over AI policy errors.",
-    href: "/blog/us-q1-journal-publishing-guid",
+    href: "/blog/us-q1-journal-publishing-guide",
     }
   ];
 
