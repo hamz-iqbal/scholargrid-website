@@ -19,6 +19,15 @@ import {
 } from "lucide-react";
 
 /* ------------------------------------------------------------------
+   Visual identity, taken from the ScholarGrid logo
+
+   navy  blue-950 / blue-900   brand colour (same as the article pages)
+   gold  #D49A2F (hover #E0A83A) accent from the flask in the logo,
+         used for bars, numerals and highlights
+   Everything else stays on the site's existing white / slate / blue theme.
+------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------
    Static Content
 ------------------------------------------------------------------ */
 
@@ -136,7 +145,7 @@ const blogPosts = [
     desc: "Learn how US federal researchers can prevent AI hallucinations, protect sensitive research data, and maintain compliance when preparing grant proposals using artificial intelligence tools.",
     href: "/blog/us-federal-research-compliance-ai-grant-writing",
   },
-   {
+  {
     tag: "Research Integrity",
     title:
       "Publishing in US-Based Q1 Journals: Reviewer Expectations, Reproducibility & AI Rules",
@@ -313,6 +322,8 @@ const faqs = [
   },
 ];
 
+const romanNumerals = ["I", "II", "III", "IV"];
+
 /* ------------------------------------------------------------------
    Reusable Section Heading
 ------------------------------------------------------------------ */
@@ -320,16 +331,27 @@ const faqs = [
 function SectionHeading({
   title,
   description,
+  num,
 }: {
   title: string;
   description: string;
+  num: string;
 }) {
   return (
-    <div className="mb-10 max-w-2xl">
-      <h2 className="font-serif text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-        {title}
-      </h2>
-      <p className="mt-4 text-base leading-7 text-slate-600">{description}</p>
+    <div className="mb-10 flex items-start gap-5 sm:gap-7">
+      <span
+        aria-hidden="true"
+        className="font-serif text-5xl font-bold leading-none text-blue-900/15 sm:text-6xl"
+      >
+        {num}
+      </span>
+      <div className="max-w-2xl">
+        <h2 className="font-serif text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+          {title}
+        </h2>
+        <span aria-hidden="true" className="mt-3 block h-1 w-14 rounded-full bg-[#D49A2F]" />
+        <p className="mt-4 text-base leading-7 text-slate-600">{description}</p>
+      </div>
     </div>
   );
 }
@@ -389,7 +411,7 @@ export default function ScholarGridLandingPage() {
           <Link
             href="/"
             onClick={closeMenu}
-            className="flex shrink-0 items-center gap-2.5"
+            className="flex shrink-0 items-center gap-2.5 !outline-none !ring-0 !shadow-none focus:!outline-none focus-visible:!outline-none focus-visible:!ring-0"
           >
             <Image
               src="/logo.png"
@@ -411,7 +433,7 @@ export default function ScholarGridLandingPage() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="transition hover:text-blue-800"
+                  className="border-b-2 border-transparent py-1 transition hover:border-[#D49A2F] hover:text-blue-900"
                 >
                   {item.label}
                 </Link>
@@ -419,7 +441,7 @@ export default function ScholarGridLandingPage() {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="transition hover:text-blue-800"
+                  className="border-b-2 border-transparent py-1 transition hover:border-[#D49A2F] hover:text-blue-900"
                 >
                   {item.label}
                 </a>
@@ -498,27 +520,30 @@ export default function ScholarGridLandingPage() {
       </nav>
 
       <main>
-        {/* Hero Section */}
+        {/* Hero Section: same navy gradient as the article headers */}
 
         <section
           id="about"
-          className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-slate-50 via-white to-blue-50/60"
+          className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white"
         >
+
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:py-24">
             {/* Hero Content */}
 
             <div>
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-medium text-blue-900 shadow-sm">
-                <GraduationCap size={16} aria-hidden="true" />
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-blue-50">
+                <GraduationCap size={16} aria-hidden="true" className="text-[#E0A83A]" />
                 Built for PhD scholars and researchers
               </p>
 
-              <h1 className="max-w-2xl font-serif text-4xl font-bold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.4rem]">
-                Academic writing, LaTeX, and computational guides for
-                getting your research published.
+              <h1 className="max-w-2xl font-serif text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+                Academic writing, LaTeX, and computational guides for{" "}
+                <span className="italic text-[#E0A83A]">
+                  getting your research published.
+                </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+              <p className="mt-6 max-w-xl border-l-4 border-[#D49A2F] pl-5 text-base leading-8 text-blue-100/90 sm:text-lg">
                 Step-by-step guides on structuring Q1 papers, formatting
                 for Elsevier and IEEE, building publication-quality
                 figures in Python and MATLAB, and choosing the right
@@ -528,7 +553,7 @@ export default function ScholarGridLandingPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-900 px-7 py-4 text-base font-semibold text-white shadow-md shadow-blue-900/20 transition hover:bg-blue-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#D49A2F] px-7 py-4 text-base font-semibold text-blue-950 shadow-md shadow-black/20 transition hover:bg-[#E0A83A] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950"
                 >
                   Browse the Knowledge Library
                   <ArrowRight size={18} aria-hidden="true" />
@@ -536,35 +561,23 @@ export default function ScholarGridLandingPage() {
 
                 <Link
                   href="/blog/q1-research-paper-structure"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-4 text-base font-semibold text-slate-700 transition hover:border-blue-800 hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-6 py-4 text-base font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950"
                 >
                   Read the Q1 paper structure guide
                 </Link>
               </div>
 
-              <ul className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-slate-600">
+              <ul className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm font-medium text-blue-100">
                 <li className="flex items-center gap-2">
-                  <CheckCircle
-                    size={16}
-                    className="text-blue-800"
-                    aria-hidden="true"
-                  />
+                  <CheckCircle size={16} className="text-[#E0A83A]" aria-hidden="true" />
                   Free, practical guides
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle
-                    size={16}
-                    className="text-blue-800"
-                    aria-hidden="true"
-                  />
+                  <CheckCircle size={16} className="text-[#E0A83A]" aria-hidden="true" />
                   Sourced from published work
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle
-                    size={16}
-                    className="text-blue-800"
-                    aria-hidden="true"
-                  />
+                  <CheckCircle size={16} className="text-[#E0A83A]" aria-hidden="true" />
                   Engineering and applied sciences focus
                 </li>
               </ul>
@@ -574,7 +587,7 @@ export default function ScholarGridLandingPage() {
 
             <aside
               aria-label="Start here"
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-7"
+              className="rounded-2xl border-t-4 border-[#D49A2F] bg-white p-6 text-slate-800 shadow-2xl shadow-black/25 sm:p-7"
             >
               <h2 className="font-serif text-2xl font-bold text-slate-950">
                 Start here
@@ -584,14 +597,20 @@ export default function ScholarGridLandingPage() {
                 are at.
               </p>
 
-              <ul className="mt-5 divide-y divide-slate-100">
-                {startHere.map((item) => (
+              <ol className="mt-5 divide-y divide-slate-100">
+                {startHere.map((item, index) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="group flex items-center justify-between gap-3 py-4 text-base font-semibold text-slate-900 transition hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      className="group flex items-center gap-4 py-4 text-base font-semibold text-slate-900 transition hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >
-                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className="font-serif text-2xl font-bold text-[#D49A2F]"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex-1">{item.label}</span>
                       <ArrowRight
                         size={17}
                         aria-hidden="true"
@@ -600,7 +619,7 @@ export default function ScholarGridLandingPage() {
                     </Link>
                   </li>
                 ))}
-              </ul>
+              </ol>
 
               <Link
                 href="/blog"
@@ -621,11 +640,12 @@ export default function ScholarGridLandingPage() {
         >
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-slate-200">
             {stats.map((stat) => (
-              <div key={stat.label} className="px-3 py-6 text-center sm:py-7">
-                <div className="font-serif text-3xl font-bold tracking-tight text-blue-900 sm:text-4xl">
+              <div key={stat.label} className="px-3 py-7 text-center sm:py-9">
+                <div className="font-serif text-4xl font-bold tracking-tight text-blue-900 sm:text-5xl">
                   {stat.value}
                 </div>
-                <p className="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">
+                <span aria-hidden="true" className="mx-auto mt-2 block h-0.5 w-8 rounded-full bg-[#D49A2F]" />
+                <p className="mt-2 text-xs font-medium text-slate-600 sm:text-sm">
                   {stat.label}
                 </p>
               </div>
@@ -655,6 +675,7 @@ export default function ScholarGridLandingPage() {
               <h2 className="font-serif text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
                 Knowledge Library
               </h2>
+              <span aria-hidden="true" className="mt-3 block h-1 w-14 rounded-full bg-[#D49A2F]" />
               <p className="mt-4 text-base leading-7 text-slate-600">
                 Practical guides for every stage between a finished
                 result and an accepted paper.
@@ -674,10 +695,17 @@ export default function ScholarGridLandingPage() {
 
           <Link
             href={featuredPost.href}
-            className="group mb-6 grid gap-6 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-950 to-blue-900 p-7 text-white transition hover:shadow-xl hover:shadow-blue-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:p-9 md:grid-cols-[1.4fr_1fr] md:items-center"
+            className="group relative mb-8 grid overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 p-7 text-white transition hover:shadow-xl hover:shadow-blue-900/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center"
           >
-            <div>
-              <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-blue-100">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-8 right-4 select-none font-serif text-[9rem] font-bold leading-none text-white/[0.06] sm:text-[13rem]"
+            >
+              01
+            </span>
+
+            <div className="relative">
+              <span className="inline-block rounded-full border border-[#D49A2F]/60 bg-[#D49A2F]/15 px-3 py-1 text-xs font-semibold text-[#F0C46A]">
                 Featured guide · {featuredPost.tag}
               </span>
               <h3 className="mt-4 font-serif text-2xl font-bold leading-snug sm:text-3xl">
@@ -688,8 +716,8 @@ export default function ScholarGridLandingPage() {
               </p>
             </div>
 
-            <div className="md:justify-self-end">
-              <span className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-blue-950 transition group-hover:bg-blue-50">
+            <div className="relative mt-6 md:mt-0 md:justify-self-end">
+              <span className="inline-flex items-center gap-2 rounded-lg bg-[#D49A2F] px-6 py-3.5 text-sm font-bold text-blue-950 transition group-hover:bg-[#E0A83A]">
                 Read the guide
                 <ArrowRight
                   size={16}
@@ -703,15 +731,28 @@ export default function ScholarGridLandingPage() {
           {/* Remaining guides */}
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {gridPosts.map((post) => (
+            {gridPosts.map((post, index) => (
               <article key={post.href}>
                 <Link
                   href={post.href}
-                  className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:border-blue-300 hover:shadow-lg hover:shadow-slate-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-6 transition hover:border-blue-300 hover:shadow-lg hover:shadow-slate-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
-                  <span className="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-900">
-                    {post.tag}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#D49A2F] transition-transform duration-300 group-hover:scale-x-100"
+                  />
+
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-900">
+                      {post.tag}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="font-serif text-2xl font-bold leading-none text-slate-200 transition group-hover:text-[#D49A2F]"
+                    >
+                      {String(index + 2).padStart(2, "0")}
+                    </span>
+                  </div>
 
                   <h3 className="mt-4 font-serif text-xl font-bold leading-snug text-slate-900 transition group-hover:text-blue-900">
                     {post.title}
@@ -749,26 +790,35 @@ export default function ScholarGridLandingPage() {
         >
           <div className="mx-auto max-w-7xl px-6 sm:px-8">
             <SectionHeading
+              num="02"
               title="What the library covers"
               description="Four subject areas for researchers who are writing, formatting, analyzing, and submitting. Each one links to the guide that explains the method."
             />
 
             <div className="grid gap-5 sm:grid-cols-2">
-              {coverage.map((area) => {
+              {coverage.map((area, index) => {
                 const Icon = area.icon;
 
                 return (
                   <article
                     key={area.title}
-                    className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"
+                    className="flex flex-col rounded-xl border border-slate-200 border-t-4 border-t-[#D49A2F] bg-white p-7"
                   >
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-900 text-white">
-                        <Icon size={22} aria-hidden="true" />
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-900 text-[#E0A83A]">
+                          <Icon size={22} aria-hidden="true" />
+                        </div>
+                        <h3 className="font-serif text-xl font-bold text-slate-900">
+                          {area.title}
+                        </h3>
                       </div>
-                      <h3 className="font-serif text-xl font-bold text-slate-900">
-                        {area.title}
-                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className="font-serif text-3xl font-bold italic text-blue-900/15"
+                      >
+                        {romanNumerals[index]}
+                      </span>
                     </div>
 
                     <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -809,6 +859,7 @@ export default function ScholarGridLandingPage() {
           className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 sm:px-8 lg:py-20"
         >
           <SectionHeading
+            num="03"
             title="Find a guide by topic"
             description="Know what you are stuck on? Jump straight to the article."
           />
@@ -818,7 +869,7 @@ export default function ScholarGridLandingPage() {
               <li key={topic.href}>
                 <Link
                   href={topic.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:border-blue-800 hover:bg-blue-50 hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:border-[#D49A2F] hover:bg-blue-50 hover:text-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
                   <BookOpen
                     size={15}
@@ -840,6 +891,7 @@ export default function ScholarGridLandingPage() {
         >
           <div className="mx-auto max-w-7xl px-6 sm:px-8">
             <SectionHeading
+              num="04"
               title="How the guides are written"
               description="Every guide is meant to be checked, not just read. Here is what to expect from the library."
             />
@@ -851,13 +903,11 @@ export default function ScholarGridLandingPage() {
                 return (
                   <li
                     key={point.title}
-                    className="rounded-xl border border-slate-200 bg-white p-6"
+                    className="rounded-xl border border-slate-200 border-t-4 border-t-[#D49A2F] bg-white p-6"
                   >
-                    <Icon
-                      size={24}
-                      aria-hidden="true"
-                      className="mb-4 text-blue-900"
-                    />
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-blue-900 text-[#E0A83A]">
+                      <Icon size={22} aria-hidden="true" />
+                    </div>
                     <h3 className="font-serif text-lg font-bold text-slate-900">
                       {point.title}
                     </h3>
@@ -893,6 +943,7 @@ export default function ScholarGridLandingPage() {
             <h2 className="font-serif text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
               Frequently asked questions
             </h2>
+            <span aria-hidden="true" className="mx-auto mt-3 block h-1 w-14 rounded-full bg-[#D49A2F]" />
 
             <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-600">
               Quick answers about ScholarGrid and what you will find in
@@ -914,12 +965,20 @@ export default function ScholarGridLandingPage() {
                     aria-controls={panelId}
                     className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 sm:px-7"
                   >
-                    <span className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-                      <span className="w-fit rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
-                        {faq.category}
+                    <span className="flex items-start gap-4">
+                      <span
+                        aria-hidden="true"
+                        className="hidden pt-0.5 font-serif text-xl font-bold leading-none text-[#D49A2F] sm:block"
+                      >
+                        {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-sm font-semibold leading-6 text-slate-900 sm:text-base">
-                        {faq.q}
+                      <span className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                        <span className="w-fit rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
+                          {faq.category}
+                        </span>
+                        <span className="text-sm font-semibold leading-6 text-slate-900 sm:text-base">
+                          {faq.q}
+                        </span>
                       </span>
                     </span>
 
@@ -937,7 +996,7 @@ export default function ScholarGridLandingPage() {
                     id={panelId}
                     role="region"
                     hidden={!isOpen}
-                    className="bg-slate-50 px-5 pb-6 pt-1 text-sm leading-7 text-slate-600 sm:px-7"
+                    className="bg-slate-50 px-5 pb-6 pt-1 text-sm leading-7 text-slate-600 sm:px-7 sm:pl-[4.25rem]"
                   >
                     {faq.a}
                   </div>
@@ -949,8 +1008,9 @@ export default function ScholarGridLandingPage() {
 
         {/* Final CTA */}
 
-        <section className="border-y border-slate-200 bg-blue-950">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-12 text-center sm:px-8 md:flex-row md:text-left">
+        <section className="relative overflow-hidden border-y border-slate-200 bg-blue-950">
+
+          <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-12 text-center sm:px-8 md:flex-row md:text-left">
             <div>
               <h2 className="font-serif text-2xl font-bold text-white sm:text-3xl">
                 Ready to get your paper submission-ready?
@@ -965,7 +1025,7 @@ export default function ScholarGridLandingPage() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/blog/q1-research-paper-structure"
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-blue-950 transition hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#D49A2F] px-6 py-3.5 text-sm font-bold text-blue-950 transition hover:bg-[#E0A83A] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950"
               >
                 Read the first guide
                 <ArrowRight size={17} aria-hidden="true" />
