@@ -147,8 +147,16 @@ const articles = [
       "Explore essential federal research compliance practices for responsible AI use in grant writing, including data privacy, source verification, confidentiality, and research integrity requirements.",
     href: "/blog/us-federal-research-compliance-ai-grant-writing",
    },
-   
-];
+    {
+    number: "17",
+    category: "Academic Publishing",
+    title:
+      "The PhD Guide to US Q1 Publishing: Reproducibility, Ethics, and AI Disclosure Rules",
+    description:
+      "Step-by-step roadmap to navigating high-impact US academic journals, meeting strict peer-review criteria, and avoiding desk rejection over AI policy errors.",
+    href: "/blog/us-q1-journal-publishing-guid",
+    }
+  ];
 
 export default function BlogPage() {
   return (

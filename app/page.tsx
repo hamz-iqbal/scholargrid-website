@@ -136,6 +136,13 @@ const blogPosts = [
     desc: "Learn how US federal researchers can prevent AI hallucinations, protect sensitive research data, and maintain compliance when preparing grant proposals using artificial intelligence tools.",
     href: "/blog/us-federal-research-compliance-ai-grant-writing",
   },
+   {
+    tag: "Research Integrity",
+    title:
+      "Publishing in US-Based Q1 Journals: Reviewer Expectations, Reproducibility & AI Rules",
+    desc: "Master the submission standards of US-based Q1 journals. Learn how to meet peer-reviewer expectations, ensure data reproducibility, and transparently declare AI usage.",
+    href: "/blog/us-q1-journal-publishing-guide",
+  },
 ];
 
 const featuredPost = blogPosts[0];
