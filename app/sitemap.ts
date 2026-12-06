@@ -18,6 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/about-us`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${BASE_URL}/about`,
       changeFrequency: "monthly",
       priority: 0.7,
@@ -55,10 +60,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { slug: "q1-research-paper-structure" },
     { slug: "systematic-literature-review-guide" },
     { slug: "ai-literature-review-q1-rejection" },
-    {slug: "nsf-nih-ai-research-proposal-compliance-guide-2027",
+    {
+      slug: "nsf-nih-ai-research-proposal-compliance-guide-2027",
       lastModified: "2026-12-03",
     },
-    {slug: "literature-review-extraction-matrix-notion-excel" ,lastModified: "2026-12-04",},
+    {
+      slug: "literature-review-extraction-matrix-notion-excel",
+      lastModified: "2026-12-04",
+    },
+    {
+      slug: "us-federal-research-compliance-ai-grant-writing",
+      lastModified: "2026-12-06",
+    },
+    { slug: "us-q1-journal-publishing-guide", lastModified: "2026-12-06" },
+    {
+      slug: "structure-q1-journal-paper-pass-desk-review",
+      lastModified: "2026-12-06",
+    },
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map(

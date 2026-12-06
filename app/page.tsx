@@ -152,6 +152,13 @@ const blogPosts = [
     desc: "Master the submission standards of US-based Q1 journals. Learn how to meet peer-reviewer expectations, ensure data reproducibility, and transparently declare AI usage.",
     href: "/blog/us-q1-journal-publishing-guide",
   },
+   {
+    tag: "Avoid Desk Rejection",
+    title:
+      "The Q1 Journal Paper Structure That Prevents Desk Rejections",
+    desc: "Avoid instant editor rejections. Use this step-by-step manuscript structure guide to speed up peer review at top-tier Q1 journals.",
+    href: "/blog/structure-q1-journal-paper-pass-desk-review",
+  },
 ];
 
 const featuredPost = blogPosts[0];

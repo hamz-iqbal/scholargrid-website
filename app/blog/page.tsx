@@ -155,7 +155,16 @@ const articles = [
     description:
       "Step-by-step roadmap to navigating high-impact US academic journals, meeting strict peer-review criteria, and avoiding desk rejection over AI policy errors.",
     href: "/blog/us-q1-journal-publishing-guide",
-    }
+    },
+    {
+    number: "18",
+    category: "Pass Desk Review",
+    title:
+      "How to Structure a Q1 Journal Paper to Pass Desk Review Fast",
+    description:
+      "Learn how to structure your Q1 journal paper to pass initial desk review without delays. Discover key formatting, abstract, and manuscript layout strategies.",
+    href: "/blog/structure-q1-journal-paper-pass-desk-review",
+    },
   ];
 
 export default function BlogPage() {
