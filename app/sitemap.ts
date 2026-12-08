@@ -77,6 +77,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       slug: "structure-q1-journal-paper-pass-desk-review",
       lastModified: "2026-12-06",
     },
+     {slug: "peer-review-response-strategy-tough-reviewers",
+      lastModified: "2026-12-08",
+    },
+    
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map(

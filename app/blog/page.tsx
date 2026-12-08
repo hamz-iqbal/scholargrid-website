@@ -165,6 +165,15 @@ const articles = [
       "Learn how to structure your Q1 journal paper to pass initial desk review without delays. Discover key formatting, abstract, and manuscript layout strategies.",
     href: "/blog/structure-q1-journal-paper-pass-desk-review",
     },
+     {
+    number: "19",
+    category: "Peer Review Strategy",
+    title:
+      "Peer Review Response Strategy: How to Answer Tough Reviewers Professionally",
+    description:
+      "Master the art of responding to critical peer review comments without losing your temper. Learn professional, step-by-step strategies to address harsh reviewer feedback and get your manuscript accepted.",
+    href: "/blog/peer-review-response-strategy-tough-reviewers",
+    },
   ];
 
 export default function BlogPage() {

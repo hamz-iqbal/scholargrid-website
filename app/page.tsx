@@ -159,6 +159,13 @@ const blogPosts = [
     desc: "Avoid instant editor rejections. Use this step-by-step manuscript structure guide to speed up peer review at top-tier Q1 journals.",
     href: "/blog/structure-q1-journal-paper-pass-desk-review",
   },
+    {
+    tag: "Journal Revision Guide",
+    title:
+      "Peer Review Response Strategy: Answering Tough Reviewers Without Losing Your Temper",
+    desc: "A practical guide for researchers on drafting persuasive, respectful rebuttal letters to tough journal reviewers. Avoid common emotional traps and speed up your paper's acceptance process.",
+    href: "/blog/peer-review-response-strategy-tough-reviewers",
+  },
 ];
 
 const featuredPost = blogPosts[0];
