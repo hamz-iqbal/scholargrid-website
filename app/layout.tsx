@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
@@ -83,6 +82,10 @@ export const metadata: Metadata = {
   creator: "ScholarGrid",
   publisher: "ScholarGrid",
 
+  alternates: {
+    canonical: "/",
+  },
+
   verification: {
     google: "R-joaBU6oK5Y2WxN_RDz7f63hpLWrLt7CMKTBX6tzV8",
   },
@@ -95,6 +98,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -120,6 +124,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/logo.png",
+        width: 1200,
+        height: 630,
         alt: "ScholarGrid - Academic Research and Scientific Knowledge",
       },
     ],
@@ -129,8 +135,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title:
-      "ScholarGrid | Academic Research & Scientific Computing",
+    title: "ScholarGrid | Academic Research & Scientific Computing",
 
     description:
       "Explore practical academic research guides, scientific writing resources, computational methods, and publication guidance.",
@@ -146,39 +151,30 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-
       name: "ScholarGrid",
       url: SITE_URL,
-
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.png`,
       },
-
       description:
         "An educational knowledge platform publishing resources on academic research, scientific writing, applied mathematics, artificial intelligence, computational science, and scientific publishing.",
-
       sameAs: [
         "https://www.youtube.com/@scholargrid",
         GOOGLE_SCHOLAR_URL,
         RESEARCHGATE_URL,
       ],
     },
-
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-
       name: "ScholarGrid",
       url: SITE_URL,
-
       description:
         "Academic research, scientific computing, educational guides, and research methodology resources.",
-
       publisher: {
         "@id": `${SITE_URL}/#organization`,
       },
-
       inLanguage: "en",
     },
   ],
@@ -199,7 +195,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col relative">
-
         {/* Google Analytics 4 */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
@@ -242,7 +237,6 @@ export default function RootLayout({
             __html: safeJsonLd,
           }}
         />
-
       </body>
     </html>
   );
