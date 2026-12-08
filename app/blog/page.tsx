@@ -181,32 +181,32 @@ export default function BlogPage() {
     <main className="min-h-screen bg-white text-slate-900">
       {/* Header */}
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-950"
+            className="inline-flex shrink-0 items-center gap-2 text-base font-bold tracking-tight text-slate-950 sm:gap-2.5 sm:text-xl"
           >
             <img
               src="/logo.png"
               alt="ScholarGrid Logo"
-              className="h-8 w-auto object-contain"
+              className="h-7 w-auto shrink-0 object-contain sm:h-8"
             />
-            <span>ScholarGrid</span>
+            <span className="whitespace-nowrap">ScholarGrid</span>
           </Link>
 
-          <nav className="flex items-center gap-6">
+          <nav className="flex shrink-0 items-center gap-3 sm:gap-6">
             <Link
               href="/"
-              className="hidden text-sm font-medium text-slate-600 transition hover:text-blue-700 sm:inline-block"
+              className="hidden whitespace-nowrap text-sm font-medium text-slate-600 transition hover:text-blue-700 md:inline-block"
             >
               Home
             </Link>
-            <span className="text-sm font-semibold text-blue-700">
+            <span className="whitespace-nowrap text-xs font-semibold text-blue-700 sm:text-sm">
               Knowledge Library
             </span>
             <Link
               href="/about-us"
-              className="text-sm font-medium text-slate-600 transition hover:text-blue-700"
+              className="whitespace-nowrap text-xs font-medium text-slate-600 transition hover:text-blue-700 sm:text-sm"
             >
               About Us
             </Link>
