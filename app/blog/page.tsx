@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, BookOpen, Search } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Research Knowledge Library | ScholarGrid",
@@ -75,7 +75,7 @@ const articles = [
       "Explore how AI transforms scientific research through advanced tools, practical applications, key benefits, and ethical limitations for modern scholars.",
     href: "/blog/ai-in-scientific-research",
   },
-   {
+  {
     number: "09",
     category: "MATLAB vs Python",
     title:
@@ -84,7 +84,7 @@ const articles = [
       "Explore key differences between Python and MATLAB in machine learning, solvers, visualization, and practical engineering applications.",
     href: "/blog/python-vs-matlab-scientific-computing",
   },
-   {
+  {
     number: "10",
     category: "AI Literature Review Tools",
     title:
@@ -102,7 +102,7 @@ const articles = [
       "Master literature gap identification with ease. Discover how to analyze existing research, spot methodological limits, and confidently position your MS or PhD thesis topic.",
     href: "/blog/identify-a-real-research-gap",
   },
-    {
+  {
     number: "12",
     category: "Research Workflow",
     title:
@@ -111,7 +111,7 @@ const articles = [
       "Master scientific literature organization. Learn how to manage research files, automate citations, and structure reading notes without feeling overwhelmed during your literature review.",
     href: "/blog/organize-research-papers-and-notes",
   },
-     {
+  {
     number: "13",
     category: "AI in Academic Research",
     title:
@@ -120,7 +120,7 @@ const articles = [
       "Learn why 80% of AI literature reviews face Q1 journal rejections and master the human-in-the-loop framework to build methodology-rigorous, publish-ready academic syntheses.",
     href: "/blog/ai-literature-review-q1-rejection",
   },
-   {
+  {
     number: "14",
     category: "AI in research proposals",
     title:
@@ -128,8 +128,8 @@ const articles = [
     description:
       "A compliance officer's guide to NSF and NIH AI policy for 2027, covering originality rules, data protection, hallucinated citations, and a copy-paste disclosure template.",
     href: "/blog/nsf-nih-ai-research-proposal-compliance-guide-2027",
-   },
-   {
+  },
+  {
     number: "15",
     category: "Notion and Excel for research",
     title:
@@ -137,8 +137,8 @@ const articles = [
     description:
       "A practical guide to designing and checking a literature review extraction matrix in Notion or Excel, with a free template and tips for accurate extraction.",
     href: "/blog/literature-review-extraction-matrix-notion-excel",
-   },
-     {
+  },
+  {
     number: "16",
     category: "AI in Grant Writing",
     title:
@@ -146,8 +146,8 @@ const articles = [
     description:
       "Explore essential federal research compliance practices for responsible AI use in grant writing, including data privacy, source verification, confidentiality, and research integrity requirements.",
     href: "/blog/us-federal-research-compliance-ai-grant-writing",
-   },
-    {
+  },
+  {
     number: "17",
     category: "Academic Publishing",
     title:
@@ -155,8 +155,8 @@ const articles = [
     description:
       "Step-by-step roadmap to navigating high-impact US academic journals, meeting strict peer-review criteria, and avoiding desk rejection over AI policy errors.",
     href: "/blog/us-q1-journal-publishing-guide",
-    },
-    {
+  },
+  {
     number: "18",
     category: "Pass Desk Review",
     title:
@@ -164,8 +164,8 @@ const articles = [
     description:
       "Learn how to structure your Q1 journal paper to pass initial desk review without delays. Discover key formatting, abstract, and manuscript layout strategies.",
     href: "/blog/structure-q1-journal-paper-pass-desk-review",
-    },
-     {
+  },
+  {
     number: "19",
     category: "Peer Review Strategy",
     title:
@@ -173,20 +173,25 @@ const articles = [
     description:
       "Master the art of responding to critical peer review comments without losing your temper. Learn professional, step-by-step strategies to address harsh reviewer feedback and get your manuscript accepted.",
     href: "/blog/peer-review-response-strategy-tough-reviewers",
-    },
-  ];
+  },
+];
 
 export default function BlogPage() {
   return (
     <main className="min-h-screen bg-white text-slate-900">
       {/* Header */}
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
           <Link
             href="/"
-            className="text-2xl font-bold tracking-tight text-slate-950"
+            className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-950"
           >
-            ScholarGrid<span className="text-blue-600">.</span>
+            <img
+              src="/logo.png"
+              alt="ScholarGrid Logo"
+              className="h-8 w-auto object-contain"
+            />
+            <span>ScholarGrid</span>
           </Link>
 
           <nav className="flex items-center gap-6">
@@ -199,6 +204,12 @@ export default function BlogPage() {
             <span className="text-sm font-semibold text-blue-700">
               Knowledge Library
             </span>
+            <Link
+              href="/about-us"
+              className="text-sm font-medium text-slate-600 transition hover:text-blue-700"
+            >
+              About Us
+            </Link>
           </nav>
         </div>
       </header>
@@ -344,9 +355,14 @@ export default function BlogPage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
           <Link
             href="/"
-            className="text-lg font-bold tracking-tight text-white"
+            className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-white"
           >
-            ScholarGrid<span className="text-blue-400">.</span>
+            <img
+              src="/logo.png"
+              alt="ScholarGrid Logo"
+              className="h-7 w-auto object-contain"
+            />
+            <span>ScholarGrid</span>
           </Link>
 
           <p className="text-sm text-slate-400">
