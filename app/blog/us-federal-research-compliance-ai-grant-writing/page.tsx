@@ -26,7 +26,7 @@ const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://scholargrid.org"
 ).replace(/\/$/, "");
 
-const SLUG = "/blog/ai-hallucinations-data-privacy-grant-compliance-checklist";
+const SLUG = "/blog/us-federal-research-compliance-ai-grant-writing";
 const PAGE_URL = `${SITE_URL}${SLUG}`;
 
 const TITLE =

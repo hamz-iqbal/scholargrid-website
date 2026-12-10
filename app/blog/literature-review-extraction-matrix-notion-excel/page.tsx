@@ -25,7 +25,7 @@ const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://scholargrid.org"
 ).replace(/\/$/, "");
 
-const SLUG = "/blog/literature-review-extraction-matrix";
+const SLUG = "/blog/literature-review-extraction-matrix-notion-excel";
 const PAGE_URL = `${SITE_URL}${SLUG}`;
 
 const TITLE =
