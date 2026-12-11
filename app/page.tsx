@@ -166,6 +166,14 @@ const blogPosts = [
     desc: "A practical guide for researchers on drafting persuasive, respectful rebuttal letters to tough journal reviewers. Avoid common emotional traps and speed up your paper's acceptance process.",
     href: "/blog/peer-review-response-strategy-tough-reviewers",
   },
+   {
+    tag: "Python & MATLAB Figures",
+    title:
+      "Publication-Ready Figures in Python and MATLAB: DPI, Colorblind Palettes, and Typography Rules for Top Journals",
+    desc: "Avoid figure formatting rejections in high-impact journals with practical Python and MATLAB workflows for high-DPI exports, accessible color maps, and readable typography.",
+    href: "/blog/publication-ready-figures-python-matlab",
+  },
+
 ];
 
 const featuredPost = blogPosts[0];

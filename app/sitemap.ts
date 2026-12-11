@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { slug: "q1-research-paper-structure" },
     { slug: "systematic-literature-review-guide" },
     { slug: "ai-literature-review-q1-rejection" },
+    
     {
       slug: "nsf-nih-ai-research-proposal-compliance-guide-2027",
       lastModified: "2026-12-03",
@@ -80,6 +81,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
      {slug: "peer-review-response-strategy-tough-reviewers",
       lastModified: "2026-12-08",
     },
+    { slug: "publication-ready-figures-python-matlab",
+      lastModified: "2026-12-11", },
     
   ];
 

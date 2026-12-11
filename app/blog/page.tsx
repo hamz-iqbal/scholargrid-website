@@ -174,6 +174,15 @@ const articles = [
       "Master the art of responding to critical peer review comments without losing your temper. Learn professional, step-by-step strategies to address harsh reviewer feedback and get your manuscript accepted.",
     href: "/blog/peer-review-response-strategy-tough-reviewers",
   },
+  {
+    number: "20",
+    category: "Scientific Visualization",
+    title:
+      "How to Create Publication-Ready Scientific Figures in Python and MATLAB (DPI, Colorblind Palettes & Font Rules)",
+    description:
+      "Learn how to export publication-ready figures in Python and MATLAB for top journals covering DPI vs. vector formats, colorblind-safe palettes, font sizing, and clean layout rules.",
+    href: "/blog/publication-ready-figures-python-matlab",
+  },
 ];
 
 export default function BlogPage() {
