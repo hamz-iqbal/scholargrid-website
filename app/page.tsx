@@ -173,6 +173,13 @@ const blogPosts = [
     desc: "Avoid figure formatting rejections in high-impact journals with practical Python and MATLAB workflows for high-DPI exports, accessible color maps, and readable typography.",
     href: "/blog/publication-ready-figures-python-matlab",
   },
+  {
+    tag: "Computational Research",
+    title:
+      "Reproducibility Checklist for Computational and Numerical Research: A Practical Guide for Researchers",
+    desc: "A practical checklist covering mathematical models, numerical methods, computational verification, validation, data management, and transparent reporting to improve reproducibility in computational and numerical research.",
+    href: "/blog/reproducibility-checklist-computational-numerical-research",
+  },
 
 ];
 

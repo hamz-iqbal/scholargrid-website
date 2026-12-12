@@ -183,6 +183,15 @@ const articles = [
       "Learn how to export publication-ready figures in Python and MATLAB for top journals covering DPI vs. vector formats, colorblind-safe palettes, font sizing, and clean layout rules.",
     href: "/blog/publication-ready-figures-python-matlab",
   },
+  {
+    number: "21",
+    category: "Numerical Methods",
+    title:
+      "How to Ensure Reproducibility in Computational and Numerical Research Manuscripts",
+    description:
+      "Learn how to document equations, algorithms, meshes, solver settings, software environments, datasets, and validation procedures to make computational research transparent, reliable, and reproducible.",
+    href: "/blog/reproducibility-checklist-computational-numerical-research",
+  },
 ];
 
 export default function BlogPage() {

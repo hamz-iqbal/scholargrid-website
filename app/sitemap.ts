@@ -83,7 +83,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { slug: "publication-ready-figures-python-matlab",
       lastModified: "2026-12-11", },
-    
+       { slug: "reproducibility-checklist-computational-numerical-research",
+      lastModified: "2026-12-12", },
+       
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map(
