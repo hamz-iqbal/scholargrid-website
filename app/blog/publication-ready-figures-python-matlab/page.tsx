@@ -24,7 +24,7 @@ const SITE_URL = (
 ).replace(/\/$/, "");
 
 const SLUG =
-  "/blog/publication-ready-figures-python-matlab-dpi-colorblind-typography";
+  "/blog/publication-ready-figures-python-matlab";
 const PAGE_URL = `${SITE_URL}${SLUG}`;
 
 const TITLE =
