@@ -53,15 +53,15 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
   openGraph: {
-    type: "article",
-    url: PAGE_URL,
-    siteName: "ScholarGrid",
-    title: `${TITLE} | ScholarGrid`,
-    description: DESCRIPTION,
-    publishedTime: "2026-11-18T00:00:00Z",
-    modifiedTime: "2026-11-18T00:00:00Z",
-    authors: ["ScholarGrid Research Team"],
-  },
+  type: "article",
+  url: PAGE_URL,
+  siteName: "ScholarGrid",
+  title: `${TITLE} | ScholarGrid`,
+  description: DESCRIPTION,
+  publishedTime: "2026-11-18T00:00:00Z",
+  modifiedTime: "2026-12-16T00:00:00Z",
+  authors: [`${SITE_URL}/about-us`],
+},
   twitter: {
     card: "summary",
     title: TITLE,
@@ -116,10 +116,14 @@ const jsonLd = {
       description: DESCRIPTION,
       articleSection: "AI & Machine Learning",
       datePublished: "2026-11-18",
-      dateModified: "2026-11-18",
+      dateModified: "2026-12-16",
       inLanguage: "en",
       mainEntityOfPage: PAGE_URL,
-      author: { "@type": "Organization", name: "ScholarGrid Research Team" },
+      author: {
+  "@type": "Organization",
+  name: "ScholarGrid Research Team",
+  url: `${SITE_URL}/about-us`,
+},
       publisher: {
         "@type": "Organization",
         name: "ScholarGrid",
@@ -718,7 +722,12 @@ print("relative L2 error at t = 0.5:", err.item())`;
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-950">ScholarGrid Research Team</p>
+                  <Link
+  href="/about-us"
+  className="text-sm font-bold text-slate-950 transition hover:text-blue-800"
+>
+  ScholarGrid Research Team
+</Link>
                   <p className="mt-0.5 text-xs text-slate-500">AI, Computational Science and Research Methods</p>
                 </div>
               </div>
