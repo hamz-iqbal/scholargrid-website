@@ -180,6 +180,13 @@ const blogPosts = [
     desc: "A practical checklist covering mathematical models, numerical methods, computational verification, validation, data management, and transparent reporting to improve reproducibility in computational and numerical research.",
     href: "/blog/reproducibility-checklist-computational-numerical-research",
   },
+   {
+    tag: "Cover Letters",
+    title:
+      "Q1 Journal Cover Letter Guide: Pitching Your Manuscript to Editors",
+    desc: "A practical guide for researchers submitting to high-impact Q1 journals, covering what editors actually look for in a cover letter and common mistakes to avoid.",
+    href: "/blog/cover-letter-high-impact-q1-journals",
+  },
 
 ];
 

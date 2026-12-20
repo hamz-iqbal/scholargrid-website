@@ -85,6 +85,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: "2026-12-11", },
        { slug: "reproducibility-checklist-computational-numerical-research",
       lastModified: "2026-12-12", },
+      { slug: "cover-letter-high-impact-q1-journals",
+      lastModified: "2026-12-20", },
+      
        
   ];
 

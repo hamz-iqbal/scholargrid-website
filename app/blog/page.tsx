@@ -192,6 +192,15 @@ const articles = [
       "Learn how to document equations, algorithms, meshes, solver settings, software environments, datasets, and validation procedures to make computational research transparent, reliable, and reproducible.",
     href: "/blog/reproducibility-checklist-computational-numerical-research",
   },
+  {
+    number: "22",
+    category: "Journal Submission",
+    title:
+      "How to Write a Compelling Cover Letter for High-Impact Q1 Journals",
+    description:
+      "Learn how to structure a persuasive cover letter for Q1 journals highlighting novelty, editor fit, reviewer suggestions, and ethical disclosures without fluff.",
+    href: "/blog/cover-letter-high-impact-q1-journals",
+  },
 ];
 
 export default function BlogPage() {
