@@ -187,6 +187,14 @@ const blogPosts = [
     desc: "A practical guide for researchers submitting to high-impact Q1 journals, covering what editors actually look for in a cover letter and common mistakes to avoid.",
     href: "/blog/cover-letter-high-impact-q1-journals",
   },
+    {
+    tag: "Publishing Models",
+    title:
+      "Open Access vs. Subscription Journals: Which Publishing Model Fits Your Research?",
+    desc: "Not sure whether to publish Open Access or under a traditional subscription model? This practical guide breaks down costs, visibility, and journal selection strategies for researchers.",
+    href: "/blog/choosing-between-open-access-and-subscription-models",
+  },
+  
 
 ];
 

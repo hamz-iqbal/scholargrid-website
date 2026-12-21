@@ -87,8 +87,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: "2026-12-12", },
       { slug: "cover-letter-high-impact-q1-journals",
       lastModified: "2026-12-20", },
-      
-       
+      { slug: "choosing-between-open-access-and-subscription-models",
+      lastModified: "2026-12-21", },       
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map(

@@ -201,6 +201,15 @@ const articles = [
       "Learn how to structure a persuasive cover letter for Q1 journals highlighting novelty, editor fit, reviewer suggestions, and ethical disclosures without fluff.",
     href: "/blog/cover-letter-high-impact-q1-journals",
   },
+   {
+    number: "23",
+    category: "Open Access",
+    title:
+      "Choosing Between Open Access and Subscription Models in Top Academic Journals",
+    description:
+      "Compare Open Access and subscription publishing models in top academic journals—covering APC costs, citation impact, funder mandates, and licensing rights to help you decide.",
+    href: "/blog/choosing-between-open-access-and-subscription-models",
+  },
 ];
 
 export default function BlogPage() {
