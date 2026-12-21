@@ -152,21 +152,21 @@ const blogPosts = [
     desc: "Master the submission standards of US-based Q1 journals. Learn how to meet peer-reviewer expectations, ensure data reproducibility, and transparently declare AI usage.",
     href: "/blog/us-q1-journal-publishing-guide",
   },
-   {
+  {
     tag: "Avoid Desk Rejection",
     title:
       "The Q1 Journal Paper Structure That Prevents Desk Rejections",
     desc: "Avoid instant editor rejections. Use this step-by-step manuscript structure guide to speed up peer review at top-tier Q1 journals.",
     href: "/blog/structure-q1-journal-paper-pass-desk-review",
   },
-    {
+  {
     tag: "Journal Revision Guide",
     title:
       "Peer Review Response Strategy: Answering Tough Reviewers Without Losing Your Temper",
     desc: "A practical guide for researchers on drafting persuasive, respectful rebuttal letters to tough journal reviewers. Avoid common emotional traps and speed up your paper's acceptance process.",
     href: "/blog/peer-review-response-strategy-tough-reviewers",
   },
-   {
+  {
     tag: "Python & MATLAB Figures",
     title:
       "Publication-Ready Figures in Python and MATLAB: DPI, Colorblind Palettes, and Typography Rules for Top Journals",
@@ -180,22 +180,20 @@ const blogPosts = [
     desc: "A practical checklist covering mathematical models, numerical methods, computational verification, validation, data management, and transparent reporting to improve reproducibility in computational and numerical research.",
     href: "/blog/reproducibility-checklist-computational-numerical-research",
   },
-   {
+  {
     tag: "Cover Letters",
     title:
       "Q1 Journal Cover Letter Guide: Pitching Your Manuscript to Editors",
     desc: "A practical guide for researchers submitting to high-impact Q1 journals, covering what editors actually look for in a cover letter and common mistakes to avoid.",
     href: "/blog/cover-letter-high-impact-q1-journals",
   },
-    {
+  {
     tag: "Publishing Models",
     title:
       "Open Access vs. Subscription Journals: Which Publishing Model Fits Your Research?",
     desc: "Not sure whether to publish Open Access or under a traditional subscription model? This practical guide breaks down costs, visibility, and journal selection strategies for researchers.",
     href: "/blog/choosing-between-open-access-and-subscription-models",
   },
-  
-
 ];
 
 const featuredPost = blogPosts[0];
@@ -304,6 +302,21 @@ const topicLinks = [
   { label: "Q1/Q2 formatting pitfalls", href: "/blog/q1-q2-manuscript-formatting-avoid-rejection" },
   { label: "Fast-review journals", href: "/blog/fast-review-q1-q2-journals" },
   { label: "AI tools for literature review", href: "/blog/best-ai-tools-for-literature-review" },
+  { label: "AI in scientific research", href: "/blog/ai-in-scientific-research" },
+  { label: "Python vs MATLAB", href: "/blog/python-vs-matlab-scientific-computing" },
+  { label: "Identify a research gap", href: "/blog/identify-a-real-research-gap" },
+  { label: "Organize papers and notes", href: "/blog/organize-research-papers-and-notes" },
+  { label: "AI literature review rejection", href: "/blog/ai-literature-review-q1-rejection" },
+  { label: "NSF & NIH AI compliance", href: "/blog/nsf-nih-ai-research-proposal-compliance-guide-2027" },
+  { label: "Literature review matrix", href: "/blog/literature-review-extraction-matrix-notion-excel" },
+  { label: "US federal research compliance", href: "/blog/us-federal-research-compliance-ai-grant-writing" },
+  { label: "Publishing in US Q1 journals", href: "/blog/us-q1-journal-publishing-guide" },
+  { label: "Pass desk review", href: "/blog/structure-q1-journal-paper-pass-desk-review" },
+  { label: "Responding to reviewers", href: "/blog/peer-review-response-strategy-tough-reviewers" },
+  { label: "Publication-ready figures", href: "/blog/publication-ready-figures-python-matlab" },
+  { label: "Reproducibility checklist", href: "/blog/reproducibility-checklist-computational-numerical-research" },
+  { label: "Q1 journal cover letters", href: "/blog/cover-letter-high-impact-q1-journals" },
+  { label: "Open access vs subscription", href: "/blog/choosing-between-open-access-and-subscription-models" },
 ];
 
 /* How the guides are written (replaces the researcher-profile section) */
