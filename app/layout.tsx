@@ -6,6 +6,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import ChatBotGate from "@/components/Chatbot";
 import SiteFooter from "@/components/SiteFooter";
+import { ToolsBar } from "@/components/ToolsBar";
 
 // Font Configuration
 const geistSans = Geist({
@@ -219,6 +220,9 @@ export default function RootLayout({
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
+
+        {/* Global Tools Bar */}
+        <ToolsBar />
 
         {/* Main Website Content */}
         {children}

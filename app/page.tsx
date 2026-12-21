@@ -17,6 +17,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { ToolsBar } from "@/components/ToolsBar";
 
 /* ------------------------------------------------------------------
    Visual identity, taken from the ScholarGrid logo
@@ -216,6 +217,7 @@ const startHere = [
 
 /* Main navigation links (shared by the desktop bar and the mobile menu) */
 const navLinks = [
+  { label: "Tools", href: "/tools", external: true },
   { label: "Knowledge Library", href: "#library", external: false },
   { label: "Coverage", href: "#coverage", external: false },
   { label: "Topics", href: "#topics", external: false },
@@ -508,6 +510,12 @@ export default function ScholarGridLandingPage() {
 
           <div className="flex shrink-0 items-center gap-3">
             {/* The call-to-action button moves into the menu on small phones */}
+            <Link
+  href="/tools"
+  className="hidden shrink-0 items-center gap-1.5 rounded-lg border border-blue-900/25 bg-blue-50/60 px-4 py-2.5 text-sm font-semibold text-blue-950 transition hover:border-[#D49A2F] hover:bg-blue-50 md:inline-flex"
+>
+  Tools
+</Link>
             <Link
               href="/blog"
               className="hidden shrink-0 items-center gap-2 rounded-lg bg-blue-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:inline-flex"
